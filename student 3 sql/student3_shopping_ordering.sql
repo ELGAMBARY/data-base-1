@@ -22,7 +22,7 @@
 
 /* ---------- 4.6 a) Add_Customer_Address ----------
    The new address becomes the customer's only active address.          */
-CREATE PROCEDURE Add_Customer_Address
+CREATE OR ALTER PROCEDURE Add_Customer_Address
     @customer_id INT,
     @description VARCHAR(150),
     @zone_id     INT
@@ -61,7 +61,7 @@ GO
    @action = 'Delete' : delete the address
    -4 when updating an address of a Placed / In Progress order, or deleting
    an address that any cart uses.                                        */
-CREATE PROCEDURE Update_Delete_Customer_Address
+CREATE OR ALTER PROCEDURE Update_Delete_Customer_Address
     @customer_id INT,
     @address_id  INT,
     @description VARCHAR(150),
@@ -131,7 +131,7 @@ GO
 
 /* ---------- 4.6 c) Change_Active_Address ----------
    Carts are not touched.                                               */
-CREATE PROCEDURE Change_Active_Address
+CREATE OR ALTER PROCEDURE Change_Active_Address
     @customer_id INT,
     @address_id  INT
 AS
@@ -162,7 +162,7 @@ END;
 GO
 
 /* ---------- 4.6 d) Add_Card ---------- */
-CREATE PROCEDURE Add_Card
+CREATE OR ALTER PROCEDURE Add_Card
     @customer_id      INT,
     @card_no          VARCHAR(16),
     @card_holder_name VARCHAR(100),
@@ -191,7 +191,7 @@ GO
 
 /* ---------- 4.6 e) Create_Cart ----------
    One Active cart per address; the cart uses the customer's active address. */
-CREATE PROCEDURE Create_Cart
+CREATE OR ALTER PROCEDURE Create_Cart
     @customer_id INT
 AS
 BEGIN
@@ -220,7 +220,7 @@ GO
 /* ---------- 4.6 f) Add_To_Cart ----------
    New line: unit_price stays NULL (it is frozen at checkout).
    Existing line: quantity increases; a non-NULL note replaces the old one. */
-CREATE PROCEDURE Add_To_Cart
+CREATE OR ALTER PROCEDURE Add_To_Cart
     @cart_id    INT,
     @product_id INT,
     @quantity   INT,
@@ -282,7 +282,7 @@ END;
 GO
 
 /* ---------- 4.6 g) Remove_From_Cart ---------- */
-CREATE PROCEDURE Remove_From_Cart
+CREATE OR ALTER PROCEDURE Remove_From_Cart
     @cart_id    INT,
     @product_id INT
 AS
@@ -314,7 +314,7 @@ GO
 /* ---------- 4.6 h) Calculate_Voucher_Discount ----------
    Discount of a voucher on @subtotal, capped at the subtotal.
    0 for a NULL / missing / Used / expired voucher; -1 for a negative subtotal. */
-CREATE FUNCTION Calculate_Voucher_Discount
+CREATE OR ALTER FUNCTION Calculate_Voucher_Discount
 (
     @voucher_id INT,
     @subtotal   DECIMAL(10,2)
@@ -352,7 +352,7 @@ GO
    a Delivery for each SubOrder (available rider of the zone with the
    fewest open deliveries, lowest id on a tie) and the Payment.
    Freezes CartItem.unit_price at price - discount_amount.              */
-CREATE PROCEDURE Checkout_Cart
+CREATE OR ALTER PROCEDURE Checkout_Cart
     @cart_id        INT,
     @voucher_id     INT,
     @payment_method VARCHAR(20),
@@ -504,7 +504,7 @@ GO
    order is already Cancelled / Delivered. Cancels every SubOrder, refunds
    the rest of the payment (to the wallet unless it was cash) and gives the
    voucher back.                                                        */
-CREATE PROCEDURE Cancel_Order
+CREATE OR ALTER PROCEDURE Cancel_Order
     @order_id INT
 AS
 BEGIN
@@ -567,7 +567,7 @@ GO
    New Active cart for @address_id with the items of the old order
    (same quantity and notes, unit_price NULL); that address becomes the
    active one. Products that are no longer available are skipped.       */
-CREATE PROCEDURE Reorder
+CREATE OR ALTER PROCEDURE Reorder
     @order_id   INT,
     @address_id INT
 AS
@@ -634,7 +634,7 @@ END;
 GO
 
 /* ---------- 4.6 n) My_Order_History ---------- */
-CREATE FUNCTION My_Order_History
+CREATE OR ALTER FUNCTION My_Order_History
 (
     @customer_id INT
 )
