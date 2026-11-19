@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 CREATE OR ALTER FUNCTION dbo.TopRiders
 (
     @from_date DATE,

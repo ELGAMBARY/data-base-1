@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Replace customer IDs 101-120 to match each case.
 DECLARE @customer_id INT;
 

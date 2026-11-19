@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Requires an unrated Delivered SubOrder and one SubOrder in each other status.
 -- Test inserts are rolled back. SQL Server may still consume an IDENTITY value.
 IF @@TRANCOUNT <> 0

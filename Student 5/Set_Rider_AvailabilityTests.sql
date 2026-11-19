@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Run later in the project database; this script has not been executed.
 -- Requires an available rider with an assigned delivery, an unavailable rider,
 -- an unrelated rider, and an existing user who is not a rider.

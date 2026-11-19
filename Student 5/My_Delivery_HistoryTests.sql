@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Replace rider IDs 701-713 to match each case.
 DECLARE @from_date DATE = '20261101';
 DECLARE @to_date DATE = '20261130';

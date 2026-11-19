@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Use delivery IDs matching the cases below.
 -- Successful calls use outer test transactions so their changes can be rolled back.
 -- Rejection tests run standalone: the procedure rolls back its own transaction.

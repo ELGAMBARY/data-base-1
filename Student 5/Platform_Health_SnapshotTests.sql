@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Each scenario needs separate test data.
 -- Counts include all matching rows in the database.
 SELECT CAST(GETDATE() AS DATE) AS sql_server_today;

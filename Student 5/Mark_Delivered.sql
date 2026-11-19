@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 CREATE OR ALTER PROCEDURE dbo.Mark_Delivered
     @delivery_id INT
 AS
@@ -10,6 +16,8 @@ BEGIN
         RETURN -1;
     END;
 
+    DECLARE @transaction_count INT = @@TRANCOUNT;
+    DECLARE @savepoint_created BIT = 0;
     DECLARE @suborder_id INT;
     DECLARE @order_id INT;
     DECLARE @suborder_status VARCHAR(20);
@@ -17,7 +25,16 @@ BEGIN
     DECLARE @delivered_at DATETIME;
 
     BEGIN TRY
-        BEGIN TRANSACTION;
+        IF XACT_STATE() = -1
+            RETURN -1;
+
+        IF @transaction_count = 0
+            BEGIN TRANSACTION;
+        ELSE
+        BEGIN
+            SAVE TRANSACTION MarkDeliveredSave;
+            SET @savepoint_created = 1;
+        END;
 
         SELECT
             @suborder_id = d.suborder_id,
@@ -31,13 +48,19 @@ BEGIN
 
         IF @suborder_id IS NULL
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -1;
         END;
 
         IF @suborder_status <> 'Picked Up'
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -4;
         END;
 
@@ -45,7 +68,10 @@ BEGIN
 
         IF @picked_up_at IS NULL OR @picked_up_at > @delivered_at
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -1;
         END;
 
@@ -56,7 +82,10 @@ BEGIN
 
         IF @@ROWCOUNT <> 1
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -4;
         END;
 
@@ -68,7 +97,10 @@ BEGIN
 
         IF @@ROWCOUNT <> 1
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -1;
         END;
 
@@ -99,17 +131,29 @@ BEGIN
 
         IF @@ROWCOUNT <> 1
         BEGIN
-            ROLLBACK TRANSACTION;
+            IF @transaction_count = 0
+                ROLLBACK TRANSACTION;
+            ELSE
+                ROLLBACK TRANSACTION MarkDeliveredSave;
             RETURN -1;
         END;
 
-        COMMIT TRANSACTION;
+        IF @transaction_count = 0
+            COMMIT TRANSACTION;
         RETURN 0;
     END TRY
     BEGIN CATCH
-        IF XACT_STATE() <> 0
-            ROLLBACK TRANSACTION;
+        IF @transaction_count = 0
+        BEGIN
+            IF XACT_STATE() <> 0
+                ROLLBACK TRANSACTION;
+        END
+        ELSE IF @savepoint_created = 1 AND XACT_STATE() = 1
+        BEGIN
+            ROLLBACK TRANSACTION MarkDeliveredSave;
+        END;
 
+        -- The caller must roll back its transaction if XACT_STATE() is -1.
         RETURN -1;
     END CATCH;
 END;

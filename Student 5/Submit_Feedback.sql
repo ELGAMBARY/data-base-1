@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 CREATE OR ALTER PROCEDURE dbo.Submit_Feedback
     @suborder_id INT,
     @headline VARCHAR(100),
@@ -13,8 +19,8 @@ BEGIN
             OR @rating IS NULL
             OR @rating NOT BETWEEN 1 AND 5
             OR @headline IS NULL
-            OR LEN(TRIM(CHAR(9) + CHAR(10) + CHAR(11) + CHAR(12) + CHAR(13)
-                + ' ' + CHAR(160) FROM @headline)) = 0
+            OR LEN(TRIM(NCHAR(9) + NCHAR(10) + NCHAR(11) + NCHAR(12) + NCHAR(13)
+                + N' ' + NCHAR(160) FROM CONVERT(NVARCHAR(100), @headline))) = 0
         BEGIN
             RETURN -1;
         END;

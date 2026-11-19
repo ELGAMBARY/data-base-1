@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 CREATE OR ALTER FUNCTION dbo.My_Earnings
 (
     @rider_id INT,
@@ -9,10 +15,9 @@ AS
 RETURN
 (
     SELECT
-        r.rider_id,
         COUNT(so.suborder_id) AS completed_deliveries,
-        CAST(COALESCE(SUM(so.delivery_fee), 0) AS DECIMAL(10, 2)) AS total_delivery_fees,
-        CAST(COALESCE(SUM(so.delivery_fee), 0) * 0.80 AS DECIMAL(10, 2)) AS total_earnings
+        TRY_CAST(COALESCE(SUM(so.delivery_fee), 0) AS DECIMAL(10, 2)) AS total_delivery_fees,
+        TRY_CAST(COALESCE(SUM(so.delivery_fee), 0) * 0.80 AS DECIMAL(10, 2)) AS total_earnings
     FROM dbo.Rider AS r
     LEFT JOIN dbo.Delivery AS d
         ON d.rider_id = r.rider_id
@@ -24,5 +29,7 @@ RETURN
         -- NULL or reversed date ranges must return no rows.
         AND @from_date <= @to_date
     GROUP BY r.rider_id
+    -- Totals outside the required money range return an empty table.
+    HAVING TRY_CAST(COALESCE(SUM(so.delivery_fee), 0) AS DECIMAL(10, 2)) IS NOT NULL
 );
 GO

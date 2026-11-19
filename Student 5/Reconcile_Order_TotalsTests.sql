@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Replace order IDs 801-820 to match each case.
 -- Amounts are in EGP; unspecified discounts are 0.00.
 -- Payments belong to the stated order unless marked as missing.

@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Change these dates to match your project data.
 DECLARE @from_date DATE = '2026-11-01';
 DECLARE @to_date DATE = '2026-11-30';

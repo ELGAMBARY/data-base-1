@@ -1,3 +1,9 @@
+-- Student Name: Amir Tarek
+-- Student ID: 61-5649
+-- Team: 147
+-- Student: 5
+-- Course: CSEN501 - Database 1
+
 -- Not run on SQL Server. Replace rider IDs 601-611 to match each case.
 -- Output order: avg_rating, ratings_count, five_star, four_star, three_star, two_star, one_star.
 DECLARE @missing_rider_id INT = 0;
