@@ -1,0 +1,132 @@
+{
+  "server": "localhost\\SQLEXPRESS",
+  "client": "System.Data.SqlClient / PowerShell",
+  "started_at": "2026-11-19T23:06:26.7650757+04:00",
+  "sql_file": "C:\\Users\\97150\\OneDrive\\المستندات\\ChatGPT\\data base 1 mile 2\\tmp\\student5-execution\\combined-bootstrap-smoke.sql",
+  "sql_file_sha256": "ae34433569286884b918c8c567c26c39cb0e2547d4157706120a88926e253a2a",
+  "environment": {
+    "machine": "LAPTOP-B5R7E4RU",
+    "instance": "SQLEXPRESS",
+    "edition": "Express Edition (64-bit)",
+    "version": "17.0.1000.7",
+    "server_time": "11/19/2026 11:06:26 PM +04:00"
+  },
+  "original_database_before": null,
+  "original_database_after": null,
+  "result_sets": [
+    {
+      "batch": 23,
+      "columns": [
+        "isolated_test_database",
+        "table_count",
+        "execution_note"
+      ],
+      "rows": [
+        {
+          "isolated_test_database": "LocalDeliveryMarketplace_Team_147_S5_TEST",
+          "table_count": 25,
+          "execution_note": "Bootstrap completed; no behavior tests have run in this database."
+        }
+      ]
+    },
+    {
+      "batch": 23,
+      "columns": [
+        "object_name",
+        "type_desc"
+      ],
+      "rows": [
+        {
+          "object_name": "BusinessFeedbackOverview",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "BusinessRatingsSummary",
+          "type_desc": "VIEW"
+        },
+        {
+          "object_name": "Mark_Delivered",
+          "type_desc": "SQL_STORED_PROCEDURE"
+        },
+        {
+          "object_name": "Mark_Picked_Up",
+          "type_desc": "SQL_STORED_PROCEDURE"
+        },
+        {
+          "object_name": "My_Active_Deliveries",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "My_Delivery_History",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "My_Earnings",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "My_Rating_Summary",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "Platform_Health_Snapshot",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "Rate_Rider",
+          "type_desc": "SQL_STORED_PROCEDURE"
+        },
+        {
+          "object_name": "Recommended_Products",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "Reconcile_Order_Totals",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "RiderPerformanceSummary",
+          "type_desc": "VIEW"
+        },
+        {
+          "object_name": "Set_Rider_Availability",
+          "type_desc": "SQL_STORED_PROCEDURE"
+        },
+        {
+          "object_name": "Submit_Feedback",
+          "type_desc": "SQL_STORED_PROCEDURE"
+        },
+        {
+          "object_name": "TopRiders",
+          "type_desc": "SQL_INLINE_TABLE_VALUED_FUNCTION"
+        },
+        {
+          "object_name": "ZoneDeliveryPerformance",
+          "type_desc": "VIEW"
+        }
+      ]
+    },
+    {
+      "batch": 23,
+      "columns": [
+        "bootstrap_status",
+        "detail"
+      ],
+      "rows": [
+        {
+          "bootstrap_status": "PASS",
+          "detail": "25 original tables and 17 Student 5 objects deployed; own test DB removed."
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "messages": [
+    "Changed database context to 'master'.",
+    "Changed database context to 'LocalDeliveryMarketplace_Team_147_S5_TEST'.",
+    "Changed database context to 'master'.",
+    "Changed database context to 'master'."
+  ],
+  "finished_at": "2026-11-19T23:06:28.2538233+04:00",
+  "duration_seconds": 1.494
+}

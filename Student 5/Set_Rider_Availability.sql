@@ -3,6 +3,7 @@
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Set_Rider_Availability
     @rider_id INT,

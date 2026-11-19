@@ -6,9 +6,9 @@
 
 /*
 Team 147 / Student 5 isolated database bootstrap. Prepared 19 November 2026.
-NOT EXECUTED AGAINST SQL SERVER during this review.
+Current definitions are executed by Student5_Complete_Tests.sql; see the execution report.
 Run the WHOLE file in a fresh SQL Server query session; GO batch support is required.
-Creates LocalDeliveryMarketplace_Team_147_Student5_Test only if it does not exist.
+Creates LocalDeliveryMarketplace_Team_147_S5_TEST only if it does not exist.
 Never drops/reuses an existing database. On refusal/error, later batches use NOEXEC;
 the final batch resets NOEXEC OFF. No existing project data is changed.
 
@@ -32,7 +32,7 @@ BEGIN
     RAISERROR(N'Use a fresh query session outside any transaction.',16,1);
     SET NOEXEC ON;
 END;
-IF DB_ID(N'LocalDeliveryMarketplace_Team_147_Student5_Test') IS NOT NULL
+IF DB_ID(N'LocalDeliveryMarketplace_Team_147_S5_TEST') IS NOT NULL
 BEGIN
     RAISERROR(N'The test database already exists. It will not be changed. Use the standalone complete tests instead.',16,1);
     SET NOEXEC ON;
@@ -40,8 +40,8 @@ END;
 SET IMPLICIT_TRANSACTIONS OFF;
 EXEC sys.sp_set_session_context @key=N'CSEN501_Student5_CreatedDatabaseId',@value=NULL;
 BEGIN TRY
-    CREATE DATABASE LocalDeliveryMarketplace_Team_147_Student5_Test;
-    DECLARE @created_database_id INT=DB_ID(N'LocalDeliveryMarketplace_Team_147_Student5_Test');
+    CREATE DATABASE LocalDeliveryMarketplace_Team_147_S5_TEST;
+    DECLARE @created_database_id INT=DB_ID(N'LocalDeliveryMarketplace_Team_147_S5_TEST');
     EXEC sys.sp_set_session_context @key=N'CSEN501_Student5_CreatedDatabaseId',@value=@created_database_id;
 END TRY
 BEGIN CATCH
@@ -50,9 +50,9 @@ BEGIN CATCH
     SET NOEXEC ON;
 END CATCH;
 GO
-USE [LocalDeliveryMarketplace_Team_147_Student5_Test];
+USE [LocalDeliveryMarketplace_Team_147_S5_TEST];
 GO
-IF DB_NAME()<>N'LocalDeliveryMarketplace_Team_147_Student5_Test'
+IF DB_NAME()<>N'LocalDeliveryMarketplace_Team_147_S5_TEST'
     OR DB_ID()<>TRY_CONVERT(INT,SESSION_CONTEXT(N'CSEN501_Student5_CreatedDatabaseId'))
     OR SESSION_CONTEXT(N'CSEN501_Student5_CreatedDatabaseId') IS NULL
 BEGIN
@@ -308,12 +308,13 @@ BEGIN CATCH
 END CATCH;
 GO
 
--- BusinessRatingsSummary.sql | SHA-256 fa5979c5899475056f6e3e4c5cdf1114cb19245f90c59a84fd73cf4ba90b487a
+-- BusinessRatingsSummary.sql | SHA-256 a589233bb5514adc82696fa1d33678bcd552b461df797f3d04730e3138df6dfc
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.BusinessRatingsSummary
 AS
@@ -332,12 +333,13 @@ GROUP BY
     business.[name];
 GO
 
--- RiderPerformanceSummary.sql | SHA-256 36dffa3123a1343080594c2f95ff2018d7e4a9aa15802c15e1a10cb401ca555a
+-- RiderPerformanceSummary.sql | SHA-256 b41f323117837ec91579ed901c23a2ce03d1073e36b3fbfeddfaa79747a41070
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.RiderPerformanceSummary
 AS
@@ -365,12 +367,13 @@ GROUP BY
     z.zone_name;
 GO
 
--- ZoneDeliveryPerformance.sql | SHA-256 d00a20c11515b124d1fe696ace464b45a7546c0d79f2801835e7c325902f6a11
+-- ZoneDeliveryPerformance.sql | SHA-256 d8dc9c38e40b11873605556d6eb262acfcd21a7d4c283bd2fd442e65930bcf09
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.ZoneDeliveryPerformance
 AS
@@ -393,12 +396,13 @@ GROUP BY
     z.zone_name;
 GO
 
--- TopRiders.sql | SHA-256 673f4472c96d5c48fa4aea12f4094b3f6ba6231b5801bfcb3d61f45641234ec3
+-- TopRiders.sql | SHA-256 70576d3965d17f7224971cb370619e1978a61513cefac837ef30159e281bd6e7
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.TopRiders
 (
@@ -435,12 +439,13 @@ RETURN
 );
 GO
 
--- BusinessFeedbackOverview.sql | SHA-256 b007aedb32b29f542682921259efb532ce87f71a6f253602fdc12c6904540d7b
+-- BusinessFeedbackOverview.sql | SHA-256 398751887115e6c66e3714a084aa041500d7fe33bea454e57fc266f1f92df37d
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.BusinessFeedbackOverview
 (
@@ -469,12 +474,13 @@ RETURN
 );
 GO
 
--- Submit_Feedback.sql | SHA-256 1d0047beaf6199009b4f0b891d478f11430bc95bb926df1970a467e3e80cc754
+-- Submit_Feedback.sql | SHA-256 aaa52c43bf42786b0c5bb2edf3574ab4980b64c459d57c2f576c05bcacb8c4b6
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Submit_Feedback
     @suborder_id INT,
@@ -533,12 +539,13 @@ BEGIN
 END;
 GO
 
--- Rate_Rider.sql | SHA-256 fafb2cd8cadca47ac4de7b5eba96fa7ea0a836f3b7c90d6bdff58439a949c187
+-- Rate_Rider.sql | SHA-256 00883d2e3688d11418117caa69cbf907db6ab646b7a5dc69d0f759031454aded
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Rate_Rider
     @suborder_id INT,
@@ -612,12 +619,13 @@ BEGIN
 END;
 GO
 
--- Recommended_Products.sql | SHA-256 d6d028c6d14e4bc56e32217f8a26081ea7ccec14e03a7cc2704c7e83ef9c5525
+-- Recommended_Products.sql | SHA-256 8ff9c8f11207c5a828b4c47a68c22635a43bf4bafc6c2501a79d084bf0613937
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Recommended_Products
 (
@@ -679,12 +687,13 @@ RETURN
 );
 GO
 
--- Set_Rider_Availability.sql | SHA-256 012f80af2807eb30fde36710e1be61e3dd4fcf2f1333bd5f2b99204ae8982325
+-- Set_Rider_Availability.sql | SHA-256 416e4fa7c23524cd00eab38d921ea21fc9a769ccfcc7bb74cec41c523c500395
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Set_Rider_Availability
     @rider_id INT,
@@ -725,12 +734,13 @@ BEGIN
 END;
 GO
 
--- My_Active_Deliveries.sql | SHA-256 dc22189678da169cfd8e6e97dce084736268f1b83d10732c868785c18fd66209
+-- My_Active_Deliveries.sql | SHA-256 1093373fc94e854c995aa27409a002c3c060d75e204ecc48cecd526530364787
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Active_Deliveries
 (
@@ -772,12 +782,13 @@ RETURN
 );
 GO
 
--- Mark_Picked_Up.sql | SHA-256 1401c05fac1b8ade4ec230e95d78555c068835d62f98db40f845438378cd688a
+-- Mark_Picked_Up.sql | SHA-256 8ea31bb815afbb54dfc9271361213ed672632cb25a6dc8c36ba25e2f20a4a43c
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Mark_Picked_Up
     @delivery_id INT
@@ -908,12 +919,13 @@ BEGIN
 END;
 GO
 
--- Mark_Delivered.sql | SHA-256 29a7bf630c2a8ecfce46abca0f824201f703bf1e7a4e6db2db8f41802bdc20b9
+-- Mark_Delivered.sql | SHA-256 df627f4305f4bc3fb8a9577e7fc6ebcf7ae1ea63afaaac5b19b546209843f3b3
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Mark_Delivered
     @delivery_id INT
@@ -1070,12 +1082,13 @@ BEGIN
 END;
 GO
 
--- My_Earnings.sql | SHA-256 26a33f9eb6db70f103f80354486873c597c5cce87a97b85b1236594092fff958
+-- My_Earnings.sql | SHA-256 97b5d6943d8f9e5a53677dcbb6c022e302e1726720b2d340699264000afff26f
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Earnings
 (
@@ -1107,12 +1120,13 @@ RETURN
 );
 GO
 
--- My_Rating_Summary.sql | SHA-256 a38a5d9ea36410d8a38b78f6cf3af15d00dde6c817bcca6459ea2d1960f683b0
+-- My_Rating_Summary.sql | SHA-256 a190e12caccb9ad15dd1ddacbe298dc51936cc7a8f1c71e32f9dfbb942281a58
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Rating_Summary
 (
@@ -1139,12 +1153,13 @@ RETURN
 );
 GO
 
--- My_Delivery_History.sql | SHA-256 08d339563181acefb6353438846a1ba7b2a35ce6c035a33326d1d8fa46b85987
+-- My_Delivery_History.sql | SHA-256 c531bb0dc31239b82971e401cf1984402de2df568f741d6453a67ea8353a95f4
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Delivery_History
 (
@@ -1176,12 +1191,13 @@ RETURN
 );
 GO
 
--- Reconcile_Order_Totals.sql | SHA-256 87b9eb6e74ee0386ea0194bc655840e128ffaf6ea1fcef757c336e4c7e8cae10
+-- Reconcile_Order_Totals.sql | SHA-256 de74b1ac2d8623f1e1782c0bd7045a518acaaa048624baa889f4a30f291f6667
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Reconcile_Order_Totals()
 RETURNS TABLE
@@ -1213,12 +1229,13 @@ RETURN
 );
 GO
 
--- Platform_Health_Snapshot.sql | SHA-256 6cda1c835ef7f81c2a52501214282237b1bc696e1c31d45571a90df584e15b8e
+-- Platform_Health_Snapshot.sql | SHA-256 90728b95b722bc9347bf7c82261dd62eaf58da0f0eb25ddc596839f0e5abd64a
 -- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Platform_Health_Snapshot()
 RETURNS TABLE
@@ -1261,7 +1278,7 @@ RETURN
 );
 GO
 
-IF DB_NAME()<>N'LocalDeliveryMarketplace_Team_147_Student5_Test'
+IF DB_NAME()<>N'LocalDeliveryMarketplace_Team_147_S5_TEST'
     OR DB_ID()<>TRY_CONVERT(INT,SESSION_CONTEXT(N'CSEN501_Student5_CreatedDatabaseId'))
     OR SESSION_CONTEXT(N'CSEN501_Student5_CreatedDatabaseId') IS NULL
 BEGIN

@@ -1,17 +1,22 @@
-# Student 5 testing status — Team 147
+# Executed Student 5 testing status — Team 147
 
-**Student Name: Amir Tarek**
+**Amir Tarek — 61-5649**
 
-**Student ID: 61-5649**
+Student Name: Amir Tarek
 
-**Team: 147 — Student: 5**
+Student ID: 61-5649
 
-**Course: CSEN501 - Database 1**
+Team: 147 — Student: 5 — Course: CSEN501 - Database 1
 
-Updated 19 November 2026 after the authorized My_Earnings correction.
+Actual execution: 19 November 2026, local Windows / localhost\SQLEXPRESS, SQL Server Express 17.0.1000.7.
 
-The current full assessment is in [Student5_Testing_Report.md](../Student5_Testing_Report.md). My_Earnings now returns exactly three columns: completed_deliveries, total_delivery_fees and total_earnings. Its inputs, Delivered/date filters and 80% fee calculation are preserved. All 17 implementation files and every Student 5 SQL testing file contain the requested student header.
+- Complete regression: **262 executed, 262 PASS, 0 FAIL, 0 SKIP**; all 17 objects compiled.
+- Independent metadata/public regression: **41 executed, 41 PASS, 0 FAIL, 0 SKIP**; overlaps the complete suite.
+- Combined schema/17-object deployment smoke: **PASS**; exactly 25 original tables, then own test DB removed.
+- Only LocalDeliveryMarketplace_Team_147_S5_TEST was created/reset/dropped. The original project DB was not modified.
 
-Student5IntegrationTests.sql is synchronized with the canonical Student5_Complete_Tests.sql: 262 prepared assertions. Student5PublicTests.sql contains 41 metadata/public-guide/helper-control cases. Both compile the 17 current source snapshots in a newly created disposable database and check the original 25-table schema. All embedded My_Earnings copies and expected contracts use THREE columns. The original university #Rows helper finding remains documented in the main report; no official source was modified.
+The initial 259/262 result and follow-up diagnostics are preserved in ExecutionResults. The three initial failures were incorrect test assumptions: committable fault triggers needed XACT_ABORT OFF, and the empty-JSON predicate did not behave as previously assumed. The original official row comparator passed its controls; the prior suspected bug claim is withdrawn. No functional change to the 17 implementations was needed. Every source file now includes the exact combined student attribution comment.
 
-**SQL Server compilation, integration tests, official grader and concurrency tests: NOT EXECUTED.** Static checks and file synchronization do not establish executed SQL results. Student 4 and other students' original code remain unchanged.
+See [full report](../Student5_Testing_Report.md), [actual full results](ExecutionResults/final-complete.json), [public results](ExecutionResults/final-public.json) and [captured output rows](ExecutionResults/actual-output-samples.json).
+
+Not executed: official whole-team grader/path tests, legacy manual fixture scripts as standalone files, SSDT build, concurrency/load/private tests. These are not claimed as passed.

@@ -3,43 +3,32 @@
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 /*
-Student 5: isolated integration tests, Team 147. Prepared 19 November 2026.
-STATUS AT PREPARATION: NOT EXECUTED AGAINST SQL SERVER.
-Run this WHOLE file in a fresh SQL Server query session. SQL Server 2019+ is required;
-SQL Server 2025 Express supports the syntax used here. CREATE/DROP DATABASE permission is needed.
-Do not run through grader.py. No SQLCMD mode or external includes are needed.
+Student 5 isolated integration SQL Server tests. Updated 19 November 2026 after actual SQL Server execution.
+Run this WHOLE file in a fresh query session, outside any existing transaction.
+The login needs CREATE DATABASE and DROP DATABASE permissions for its own disposable DB.
 
-This file creates a fresh GUID-named database, executes an unchanged copy of Student 4's
-createAllTables, verifies the original 25 tables, compiles the 17 CURRENT definitions of Amir Tarek (61-5649),
-runs 262 prepared assertions, returns results, then drops ONLY its own database.
-It does not read or change an existing project database. Compilation and test results
-are produced only when YOU execute this file successfully on SQL Server.
+Creates only LocalDeliveryMarketplace_Team_147_S5_TEST, refusing to reuse an existing DB.
+Never targets LocalDeliveryMarketplace_Team_147. Executes the unchanged Student 4
+createAllTables batch, verifies 25 tables/constraints, compiles the latest 17 Student 5
+snapshots, runs 262 cases and drops only the database created by this run (database-ID guard).
+Original student files, official guide, seed archive and grader are not altered by execution.
 
-21 PUBLIC_GUIDE cases preserve the official ZIP's inputs, expected column lists and values.
-My_Earnings has the THREE columns required by guide page 41 and PU-4.7.e.
-All 17 snapshots include the current implementation and student attribution headers.
-The independent calculation cases also check the three count/money values directly.
-This update corrects only the output projection; parameters and calculations are preserved.
+The 21 PUBLIC_GUIDE cases retain their official input/expected data and the original #Rows
+comparison logic (with helper names scoped to the disposable DB). Fail/Begin/End plumbing
+is adapted to this runner. This is a Student-5-only run, not a whole-team grader score.
+Actual execution disproved the earlier suspected #Rows issue: equal EXCEPT sets yielded NULL.
+Three controls test equal/empty sets, a genuine mismatch, and that original predicate.
 
-The public helper plumbing is adapted to this isolated runner. Rows uses count plus real
-EXCEPT differences: the original #Rows tests non-NULL JSON and may reject equal sets ('[]').
-Three HARNESS_CONTROL cases check this diagnostic and the replacement comparison helper.
-DbState uses deterministic full-row JSON rather than checksum fingerprints. Begin/End and
-helper names are scoped to this disposable database. No official source file was modified.
-These are guide-based checks, not an official full-team grader score. Other students' objects
-and cross-student public paths are outside this runner.
+Fault triggers are confined to this disposable DB. The committable-error trigger explicitly
+sets XACT_ABORT OFF; the separate doomed-transaction test retains XACT_ABORT ON semantics.
+Full-row snapshots verify rejected operations/rollback; IDENTITY allocation counters are excluded.
+Calendar tests use the server date; a midnight crossover is marked SKIP, never silently passed.
+See Student5_Testing_Report.md and Testing/ExecutionResults for actual recorded outcomes.
 
-Every case resets its own fixtures with all original PK/FK/UNIQUE/CHECK constraints enabled.
-Five temporary fault-injection triggers exist only inside this disposable database.
-Caller-owned transaction/savepoint, committable-error and doomed-transaction cases are included.
-With XACT_ABORT ON, the caller must fully roll back an uncommittable transaction.
-Full-row comparisons ignore IDENTITY allocation counters, which may advance on failed inserts.
-GETDATE tests use the SQL Server calendar day; cases crossing midnight are marked SKIP.
-The public snapshot's fixed zero-today oracle is calendar-dependent (documented in the report).
-
-Source schema SHA-256: 89b9a7fb5a7179f7f656fca148f6593ae323194757d9a699f4bb837bf3560cbf
+Student 4 source SHA-256: 89b9a7fb5a7179f7f656fca148f6593ae323194757d9a699f4bb837bf3560cbf
 Official ZIP SHA-256: 4987f7b5ab0596b5f7b9bbacb3a0f29f32656b3f6e7f76f653f818e702effda2
 */
 USE master;
@@ -83,11 +72,12 @@ CREATE TABLE #S5Results(
 
 -- Unchanged current implementation snapshots, captured for this review.
 INSERT #S5Definitions(object_name,source_file,file_sha256,definition) VALUES
-(N'BusinessFeedbackOverview',N'BusinessFeedbackOverview.sql','b007aedb32b29f542682921259efb532ce87f71a6f253602fdc12c6904540d7b',N'-- Student Name: Amir Tarek
+(N'BusinessFeedbackOverview',N'BusinessFeedbackOverview.sql','398751887115e6c66e3714a084aa041500d7fe33bea454e57fc266f1f92df37d',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.BusinessFeedbackOverview
 (
@@ -114,11 +104,12 @@ RETURN
     -- Group by business so NULL or unknown IDs return no rows.
     GROUP BY b.business_id
 );'),
-(N'BusinessRatingsSummary',N'BusinessRatingsSummary.sql','fa5979c5899475056f6e3e4c5cdf1114cb19245f90c59a84fd73cf4ba90b487a',N'-- Student Name: Amir Tarek
+(N'BusinessRatingsSummary',N'BusinessRatingsSummary.sql','a589233bb5514adc82696fa1d33678bcd552b461df797f3d04730e3138df6dfc',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.BusinessRatingsSummary
 AS
@@ -135,11 +126,12 @@ LEFT JOIN dbo.Feedback AS feedback
 GROUP BY
     business.business_id,
     business.[name];'),
-(N'Mark_Delivered',N'Mark_Delivered.sql','29a7bf630c2a8ecfce46abca0f824201f703bf1e7a4e6db2db8f41802bdc20b9',N'-- Student Name: Amir Tarek
+(N'Mark_Delivered',N'Mark_Delivered.sql','df627f4305f4bc3fb8a9577e7fc6ebcf7ae1ea63afaaac5b19b546209843f3b3',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Mark_Delivered
     @delivery_id INT
@@ -294,11 +286,12 @@ BEGIN
         RETURN -1;
     END CATCH;
 END;'),
-(N'Mark_Picked_Up',N'Mark_Picked_Up.sql','1401c05fac1b8ade4ec230e95d78555c068835d62f98db40f845438378cd688a',N'-- Student Name: Amir Tarek
+(N'Mark_Picked_Up',N'Mark_Picked_Up.sql','8ea31bb815afbb54dfc9271361213ed672632cb25a6dc8c36ba25e2f20a4a43c',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Mark_Picked_Up
     @delivery_id INT
@@ -427,11 +420,12 @@ BEGIN
         RETURN -1;
     END CATCH;
 END;'),
-(N'My_Active_Deliveries',N'My_Active_Deliveries.sql','dc22189678da169cfd8e6e97dce084736268f1b83d10732c868785c18fd66209',N'-- Student Name: Amir Tarek
+(N'My_Active_Deliveries',N'My_Active_Deliveries.sql','1093373fc94e854c995aa27409a002c3c060d75e204ecc48cecd526530364787',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Active_Deliveries
 (
@@ -471,11 +465,12 @@ RETURN
     WHERE d.rider_id = @rider_id
         AND so.status IN (''Assigned'', ''Picked Up'')
 );'),
-(N'My_Delivery_History',N'My_Delivery_History.sql','08d339563181acefb6353438846a1ba7b2a35ce6c035a33326d1d8fa46b85987',N'-- Student Name: Amir Tarek
+(N'My_Delivery_History',N'My_Delivery_History.sql','c531bb0dc31239b82971e401cf1984402de2df568f741d6453a67ea8353a95f4',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Delivery_History
 (
@@ -505,11 +500,12 @@ RETURN
         AND so.status IN (''Delivered'', ''Cancelled'')
         AND CAST(d.assigned_at AS DATE) BETWEEN @from_date AND @to_date
 );'),
-(N'My_Earnings',N'My_Earnings.sql','26a33f9eb6db70f103f80354486873c597c5cce87a97b85b1236594092fff958',N'-- Student Name: Amir Tarek
+(N'My_Earnings',N'My_Earnings.sql','97b5d6943d8f9e5a53677dcbb6c022e302e1726720b2d340699264000afff26f',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Earnings
 (
@@ -539,11 +535,12 @@ RETURN
     -- Totals outside the required money range return an empty table.
     HAVING TRY_CAST(COALESCE(SUM(so.delivery_fee), 0) AS DECIMAL(10, 2)) IS NOT NULL
 );'),
-(N'My_Rating_Summary',N'My_Rating_Summary.sql','a38a5d9ea36410d8a38b78f6cf3af15d00dde6c817bcca6459ea2d1960f683b0',N'-- Student Name: Amir Tarek
+(N'My_Rating_Summary',N'My_Rating_Summary.sql','a190e12caccb9ad15dd1ddacbe298dc51936cc7a8f1c71e32f9dfbb942281a58',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.My_Rating_Summary
 (
@@ -568,11 +565,12 @@ RETURN
     -- Group by rider so NULL or unknown IDs return no rows.
     GROUP BY r.rider_id
 );'),
-(N'Platform_Health_Snapshot',N'Platform_Health_Snapshot.sql','6cda1c835ef7f81c2a52501214282237b1bc696e1c31d45571a90df584e15b8e',N'-- Student Name: Amir Tarek
+(N'Platform_Health_Snapshot',N'Platform_Health_Snapshot.sql','90728b95b722bc9347bf7c82261dd62eaf58da0f0eb25ddc596839f0e5abd64a',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Platform_Health_Snapshot()
 RETURNS TABLE
@@ -613,11 +611,12 @@ RETURN
                 AND CAST(f.feedback_date AS DATE) = CAST(GETDATE() AS DATE)
         ) AS low_ratings_today
 );'),
-(N'Rate_Rider',N'Rate_Rider.sql','fafb2cd8cadca47ac4de7b5eba96fa7ea0a836f3b7c90d6bdff58439a949c187',N'-- Student Name: Amir Tarek
+(N'Rate_Rider',N'Rate_Rider.sql','00883d2e3688d11418117caa69cbf907db6ab646b7a5dc69d0f759031454aded',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Rate_Rider
     @suborder_id INT,
@@ -689,11 +688,12 @@ BEGIN
         RETURN -1;
     END CATCH;
 END;'),
-(N'Recommended_Products',N'Recommended_Products.sql','d6d028c6d14e4bc56e32217f8a26081ea7ccec14e03a7cc2704c7e83ef9c5525',N'-- Student Name: Amir Tarek
+(N'Recommended_Products',N'Recommended_Products.sql','8ff9c8f11207c5a828b4c47a68c22635a43bf4bafc6c2501a79d084bf0613937',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Recommended_Products
 (
@@ -753,11 +753,12 @@ RETURN
         cf.category_frequency DESC,
         p.product_id ASC
 );'),
-(N'Reconcile_Order_Totals',N'Reconcile_Order_Totals.sql','87b9eb6e74ee0386ea0194bc655840e128ffaf6ea1fcef757c336e4c7e8cae10',N'-- Student Name: Amir Tarek
+(N'Reconcile_Order_Totals',N'Reconcile_Order_Totals.sql','de74b1ac2d8623f1e1782c0bd7045a518acaaa048624baa889f4a30f291f6667',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.Reconcile_Order_Totals()
 RETURNS TABLE
@@ -787,11 +788,12 @@ RETURN
         OR p.amount <> o.total_amount
         OR p.payment_id IS NULL
 );'),
-(N'RiderPerformanceSummary',N'RiderPerformanceSummary.sql','36dffa3123a1343080594c2f95ff2018d7e4a9aa15802c15e1a10cb401ca555a',N'-- Student Name: Amir Tarek
+(N'RiderPerformanceSummary',N'RiderPerformanceSummary.sql','b41f323117837ec91579ed901c23a2ce03d1073e36b3fbfeddfaa79747a41070',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.RiderPerformanceSummary
 AS
@@ -817,11 +819,12 @@ GROUP BY
     u.first_name,
     u.last_name,
     z.zone_name;'),
-(N'Set_Rider_Availability',N'Set_Rider_Availability.sql','012f80af2807eb30fde36710e1be61e3dd4fcf2f1333bd5f2b99204ae8982325',N'-- Student Name: Amir Tarek
+(N'Set_Rider_Availability',N'Set_Rider_Availability.sql','416e4fa7c23524cd00eab38d921ea21fc9a769ccfcc7bb74cec41c523c500395',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Set_Rider_Availability
     @rider_id INT,
@@ -860,11 +863,12 @@ BEGIN
         RETURN -1;
     END CATCH;
 END;'),
-(N'Submit_Feedback',N'Submit_Feedback.sql','1d0047beaf6199009b4f0b891d478f11430bc95bb926df1970a467e3e80cc754',N'-- Student Name: Amir Tarek
+(N'Submit_Feedback',N'Submit_Feedback.sql','aaa52c43bf42786b0c5bb2edf3574ab4980b64c459d57c2f576c05bcacb8c4b6',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER PROCEDURE dbo.Submit_Feedback
     @suborder_id INT,
@@ -921,11 +925,12 @@ BEGIN
         RETURN -1;
     END CATCH;
 END;'),
-(N'TopRiders',N'TopRiders.sql','673f4472c96d5c48fa4aea12f4094b3f6ba6231b5801bfcb3d61f45641234ec3',N'-- Student Name: Amir Tarek
+(N'TopRiders',N'TopRiders.sql','70576d3965d17f7224971cb370619e1978a61513cefac837ef30159e281bd6e7',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER FUNCTION dbo.TopRiders
 (
@@ -960,11 +965,12 @@ RETURN
         completed_delivery_count DESC,
         r.rider_id ASC
 );'),
-(N'ZoneDeliveryPerformance',N'ZoneDeliveryPerformance.sql','d00a20c11515b124d1fe696ace464b45a7546c0d79f2801835e7c325902f6a11',N'-- Student Name: Amir Tarek
+(N'ZoneDeliveryPerformance',N'ZoneDeliveryPerformance.sql','d8dc9c38e40b11873605556d6eb262acfcd21a7d4c283bd2fd442e65930bcf09',N'-- Student Name: Amir Tarek
 -- Student ID: 61-5649
 -- Team: 147
 -- Student: 5
 -- Course: CSEN501 - Database 1
+-- Amir Tarek — 61-5649
 
 CREATE OR ALTER VIEW dbo.ZoneDeliveryPerformance
 AS
@@ -7755,7 +7761,7 @@ SET IDENTITY_INSERT dbo.Delivery OFF;
 SET IDENTITY_INSERT dbo.Payment ON;
 INSERT dbo.Payment(payment_id,amount,method,transaction_date,refunded_amount,order_id,card_id) VALUES(1,110.00,''Cash'',DATEADD(HOUR,-2,GETDATE()),0.00,1,NULL);
 SET IDENTITY_INSERT dbo.Payment OFF;
-EXEC(N''CREATE TRIGGER dbo.AuditFailOrders ON dbo.Orders AFTER UPDATE AS BEGIN SET NOCOUNT ON; RAISERROR(N''''Injected committable failure.'''',16,1); END;'');
+EXEC(N''CREATE TRIGGER dbo.AuditFailOrders ON dbo.Orders AFTER UPDATE AS BEGIN SET NOCOUNT ON; SET XACT_ABORT OFF; RAISERROR(N''''Injected committable failure.'''',16,1); END;'');
 DECLARE @original NVARCHAR(MAX),@before NVARCHAR(MAX),@after NVARCHAR(MAX),@restored NVARCHAR(MAX),@rc INT=-999;
 EXEC audit.CaptureState @state=@original OUTPUT;
 BEGIN TRANSACTION;
@@ -7877,7 +7883,7 @@ SET IDENTITY_INSERT dbo.Delivery OFF;
 SET IDENTITY_INSERT dbo.Payment ON;
 INSERT dbo.Payment(payment_id,amount,method,transaction_date,refunded_amount,order_id,card_id) VALUES(1,110.00,''Cash'',DATEADD(HOUR,-2,GETDATE()),0.00,1,NULL);
 SET IDENTITY_INSERT dbo.Payment OFF;
-EXEC(N''CREATE TRIGGER dbo.AuditFailOrders ON dbo.Orders AFTER UPDATE AS BEGIN SET NOCOUNT ON; RAISERROR(N''''Injected committable failure.'''',16,1); END;'');
+EXEC(N''CREATE TRIGGER dbo.AuditFailOrders ON dbo.Orders AFTER UPDATE AS BEGIN SET NOCOUNT ON; SET XACT_ABORT OFF; RAISERROR(N''''Injected committable failure.'''',16,1); END;'');
 DECLARE @original NVARCHAR(MAX),@before NVARCHAR(MAX),@after NVARCHAR(MAX),@restored NVARCHAR(MAX),@rc INT=-999;
 EXEC audit.CaptureState @state=@original OUTPUT;
 BEGIN TRANSACTION;
@@ -7983,13 +7989,13 @@ IF NOT (@rc=-4 AND @@TRANCOUNT=2 AND XACT_STATE()=1) THROW 51000, N''Rejection m
 IF NOT (EXISTS(SELECT 1 FROM dbo.Users WHERE user_id=201 AND first_name=''CallerMarker'')) THROW 51000, N''Caller work was undone.'', 1;
 ROLLBACK TRANSACTION;
 '),
-(N'Test harness','HARNESS_CONTROL',N'Corrected grading helper accepts equal and empty row sets',N'CREATE TABLE #S5PublicExpected(v INT);
+(N'Test harness','HARNESS_CONTROL',N'Official public comparison helper accepts equal and empty row sets',N'CREATE TABLE #S5PublicExpected(v INT);
 INSERT #S5PublicExpected VALUES(1);
 EXEC audit_public.[Rows] N''equal rows'',N''SELECT CONVERT(INT,1) AS v'';
 DELETE FROM #S5PublicExpected;
 EXEC audit_public.[Rows] N''empty rows'',N''SELECT CONVERT(INT,1) AS v WHERE 1=0'';
 '),
-(N'Test harness','HARNESS_CONTROL',N'Corrected grading helper still rejects genuinely different rows',N'CREATE TABLE #S5PublicExpected(v INT);
+(N'Test harness','HARNESS_CONTROL',N'Official public comparison helper still rejects genuinely different rows',N'CREATE TABLE #S5PublicExpected(v INT);
 INSERT #S5PublicExpected VALUES(1);
 DECLARE @mismatch_seen BIT=0;
 BEGIN TRY
@@ -7999,14 +8005,21 @@ BEGIN CATCH
     IF ERROR_NUMBER()<>51000 THROW;
     SET @mismatch_seen=1;
 END CATCH;
-IF @mismatch_seen<>1 THROW 51000,N''The corrected helper accepted different rows.'',1;
+IF @mismatch_seen<>1 THROW 51000,N''The public helper accepted different rows.'',1;
 '),
-(N'Test harness','HARNESS_CONTROL',N'Raw public #Rows predicate: empty EXCEPT serializes as []',N'DECLARE @empty_json NVARCHAR(MAX)=(SELECT CONVERT(INT,1) AS v WHERE 1=0 FOR JSON PATH,INCLUDE_NULL_VALUES);
-IF @empty_json IS NULL OR @empty_json<>N''[]'' THROW 51000,N''Empty JSON behavior differs; recheck the public helper finding.'',1;
-SET @observation=CONCAT(N''Empty JSON='',@empty_json,N''; original IS NOT NULL predicate='',CASE WHEN @empty_json IS NOT NULL THEN 1 ELSE 0 END,N''. This confirms a harness predicate finding, not an implementation failure.'');
+(N'Test harness','HARNESS_CONTROL',N'Original public #Rows predicate has NULL for equal EXCEPT sets',N'CREATE TABLE #RowsProbeExpected(v INT);
+CREATE TABLE #RowsProbeActual(v INT);
+INSERT #RowsProbeExpected VALUES(1);
+INSERT #RowsProbeActual VALUES(1);
+DECLARE @missing NVARCHAR(MAX),@extra NVARCHAR(MAX);
+SET @missing=(SELECT * FROM(SELECT * FROM #RowsProbeExpected EXCEPT SELECT * FROM #RowsProbeActual)x FOR JSON PATH,INCLUDE_NULL_VALUES);
+SET @extra=(SELECT * FROM(SELECT * FROM #RowsProbeActual EXCEPT SELECT * FROM #RowsProbeExpected)x FOR JSON PATH,INCLUDE_NULL_VALUES);
+DECLARE @diagnostic NVARCHAR(2048)=CONCAT(N''Original helper missing='',COALESCE(@missing,N''<NULL>''),N''; extra='',COALESCE(@extra,N''<NULL>''));
+SET @observation=@diagnostic;
+IF @missing IS NOT NULL OR @extra IS NOT NULL THROW 51000,@diagnostic,1;
 ');
 
-DECLARE @test_database SYSNAME=N'CSEN501_S5_OfficialTest_'+REPLACE(CONVERT(VARCHAR(36),NEWID()),'-','');
+DECLARE @test_database SYSNAME=N'LocalDeliveryMarketplace_Team_147_S5_TEST';
 DECLARE @owned_database_id INT=NULL;
 DECLARE @runner NVARCHAR(MAX)=N'
 IF DB_NAME()<>@expected_database OR DB_ID()<>@expected_database_id
@@ -8554,20 +8567,38 @@ BEGIN
         EXEC audit_public.[Fail] @m;
     END
 END'');
-EXEC(N''CREATE PROCEDURE audit_public.[Rows] @label NVARCHAR(200),@query NVARCHAR(MAX)
+EXEC(N''/* Compares the rows returned by @query with the rows of #S5PublicExpected (same column order and types; order of rows is ignored). */
+CREATE PROCEDURE audit_public.[Rows] @label NVARCHAR(200), @query NVARCHAR(MAX)
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT TOP (0) * INTO #S5PublicActual FROM #S5PublicExpected;
-    INSERT #S5PublicActual EXEC sys.sp_executesql @query;
-    IF (SELECT COUNT(*) FROM #S5PublicExpected)<>(SELECT COUNT(*) FROM #S5PublicActual)
-        OR EXISTS(SELECT * FROM #S5PublicExpected EXCEPT SELECT * FROM #S5PublicActual)
-        OR EXISTS(SELECT * FROM #S5PublicActual EXCEPT SELECT * FROM #S5PublicExpected)
+    DECLARE @m NVARCHAR(MAX), @ne INT, @na INT, @missing NVARCHAR(MAX), @extra NVARCHAR(MAX);
+    IF OBJECT_ID(''''tempdb..#S5PublicExpected'''') IS NULL
     BEGIN
-        DECLARE @message NVARCHAR(2048)=CONCAT(@label,N'''': row set differs from supplied public expected rows.'''');
-        THROW 51000,@message,1;
-    END;
-END;'');
+        EXEC audit_public.[Fail] N''''Harness error: #S5PublicExpected is missing.'''';
+        RETURN;
+    END
+    SELECT TOP 0 * INTO #S5PublicActual FROM #S5PublicExpected;
+    BEGIN TRY
+        INSERT INTO #S5PublicActual EXEC sp_executesql @query;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0 ROLLBACK;
+        SET @m = @label + N'''': error while running ['''' + LEFT(@query, 200) + N'''']: '''' + ERROR_MESSAGE();
+        EXEC audit_public.[Fail] @m;
+        RETURN;
+    END CATCH
+    SELECT @ne = COUNT(*) FROM #S5PublicExpected;
+    SELECT @na = COUNT(*) FROM #S5PublicActual;
+    SET @missing = (SELECT * FROM (SELECT * FROM #S5PublicExpected EXCEPT SELECT * FROM #S5PublicActual) x FOR JSON PATH, INCLUDE_NULL_VALUES);
+    SET @extra   = (SELECT * FROM (SELECT * FROM #S5PublicActual EXCEPT SELECT * FROM #S5PublicExpected) x FOR JSON PATH, INCLUDE_NULL_VALUES);
+    IF @ne <> @na OR @missing IS NOT NULL OR @extra IS NOT NULL
+    BEGIN
+        SET @m = @label + N'''': expected '''' + CAST(@ne AS NVARCHAR(10)) + N'''' row(s), got '''' + CAST(@na AS NVARCHAR(10))
+               + N''''. Missing rows: '''' + ISNULL(@missing, N''''none'''') + N''''. Unexpected rows: '''' + ISNULL(@extra, N''''none'''');
+        EXEC audit_public.[Fail] @m;
+    END
+END'');
 EXEC(N''/* Checks the names and order of the columns returned by @query. */
 CREATE PROCEDURE audit_public.[Cols] @label NVARCHAR(200), @query NVARCHAR(MAX), @expected NVARCHAR(MAX)
 AS
@@ -8918,7 +8949,7 @@ END'');
 -- Reproduce the supplied #Rows NULL-versus-empty-array predicate independently.
 DECLARE @empty_json NVARCHAR(MAX)=(SELECT CONVERT(INT,1) AS v WHERE 1=0 FOR JSON PATH,INCLUDE_NULL_VALUES);
 INSERT #S5Results(requirement,phase,case_name,status,detail)
-VALUES(N''Public harness'',''HARNESS_DIAGNOSTIC'',N''Raw #Rows empty-difference JSON predicate'',''INFO'',CONCAT(N''Empty difference JSON='',COALESCE(@empty_json,N''<NULL>''),N''; original IS NOT NULL predicate='',CASE WHEN @empty_json IS NOT NULL THEN 1 ELSE 0 END,N''. Adapted Rows uses EXISTS(EXCEPT) instead.''));
+VALUES(N''Public harness'',''HARNESS_DIAGNOSTIC'',N''Raw #Rows empty-difference JSON predicate'',''INFO'',CONCAT(N''Empty difference JSON='',COALESCE(@empty_json,N''<NULL>''),N''; original IS NOT NULL predicate='',CASE WHEN @empty_json IS NOT NULL THEN 1 ELSE 0 END,N''. Official Rows logic is used; the previous bug suspicion is withdrawn.''));
 
 DECLARE @case_name NVARCHAR(250),@phase VARCHAR(20),@case_sql NVARCHAR(MAX),@case_day DATE,@observed NVARCHAR(MAX);
 DECLARE cases CURSOR LOCAL FAST_FORWARD FOR
@@ -8970,6 +9001,34 @@ BEGIN
 END;
 CLOSE cases;
 DEALLOCATE cases;
+
+-- Capture actual official-seed results for the saved execution evidence.
+EXEC audit_public.[ResetData];
+SELECT N''BusinessRatingsSummary'' AS captured_object;
+SELECT * FROM dbo.BusinessRatingsSummary ORDER BY business_id;
+SELECT N''RiderPerformanceSummary'' AS captured_object;
+SELECT * FROM dbo.RiderPerformanceSummary ORDER BY rider_id;
+SELECT N''ZoneDeliveryPerformance'' AS captured_object;
+SELECT * FROM dbo.ZoneDeliveryPerformance ORDER BY zone_id;
+SELECT N''TopRiders'' AS captured_object;
+SELECT * FROM dbo.TopRiders(''20260901'',''20260930'') ORDER BY rider_rank;
+SELECT N''BusinessFeedbackOverview'' AS captured_object;
+SELECT * FROM dbo.BusinessFeedbackOverview(1);
+SELECT N''Recommended_Products'' AS captured_object;
+SELECT * FROM dbo.Recommended_Products(17);
+SELECT N''My_Active_Deliveries'' AS captured_object;
+SELECT * FROM dbo.My_Active_Deliveries(12) ORDER BY delivery_id;
+SELECT N''My_Earnings'' AS captured_object;
+SELECT * FROM dbo.My_Earnings(12,''20260901'',''20260930'');
+SELECT N''My_Rating_Summary'' AS captured_object;
+SELECT * FROM dbo.My_Rating_Summary(12);
+SELECT N''My_Delivery_History'' AS captured_object;
+SELECT * FROM dbo.My_Delivery_History(12,''20260901'',''20260930'') ORDER BY delivery_id;
+SELECT N''Reconcile_Order_Totals'' AS captured_object;
+SELECT * FROM dbo.Reconcile_Order_Totals();
+SELECT N''Platform_Health_Snapshot'' AS captured_object;
+SELECT * FROM dbo.Platform_Health_Snapshot();
+SELECT OBJECT_NAME(c.object_id) AS sql_object,c.column_id,c.name AS column_name,TYPE_NAME(c.system_type_id) AS data_type,c.max_length,c.precision,c.scale FROM sys.columns AS c INNER JOIN sys.objects AS o ON o.object_id=c.object_id WHERE o.schema_id=SCHEMA_ID(N''dbo'') AND o.name IN (N''BusinessRatingsSummary'',N''RiderPerformanceSummary'',N''ZoneDeliveryPerformance'',N''TopRiders'',N''BusinessFeedbackOverview'',N''Recommended_Products'',N''My_Active_Deliveries'',N''My_Earnings'',N''My_Rating_Summary'',N''My_Delivery_History'',N''Reconcile_Order_Totals'',N''Platform_Health_Snapshot'') ORDER BY o.name,c.column_id;
 ';
 DECLARE @cleanup_sql NVARCHAR(MAX);
 DECLARE @create_sql NVARCHAR(MAX);

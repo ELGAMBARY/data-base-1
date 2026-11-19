@@ -1,0 +1,789 @@
+{
+  "server": "localhost\\SQLEXPRESS",
+  "client": "System.Data.SqlClient / PowerShell",
+  "started_at": "2026-11-19T23:06:36.5072063+04:00",
+  "sql_file": "C:\\Users\\97150\\OneDrive\\المستندات\\ChatGPT\\data base 1 mile 2\\Student 5\\Testing\\Student5PublicTests.sql",
+  "sql_file_sha256": "aca4fb8bc8ff7060be591c14800a381a460fa328bac7b345e6c40a03e08e01b7",
+  "environment": {
+    "machine": "LAPTOP-B5R7E4RU",
+    "instance": "SQLEXPRESS",
+    "edition": "Express Edition (64-bit)",
+    "version": "17.0.1000.7",
+    "server_time": "11/19/2026 11:06:36 PM +04:00"
+  },
+  "original_database_before": null,
+  "original_database_after": null,
+  "result_sets": [
+    {
+      "batch": 1,
+      "columns": [
+        "isolated_test_database",
+        "sql_server_version",
+        "created_database_id",
+        "test_database_removed"
+      ],
+      "rows": [
+        {
+          "isolated_test_database": "LocalDeliveryMarketplace_Team_147_S5_TEST",
+          "sql_server_version": "17.0.1000.7",
+          "created_database_id": 5,
+          "test_database_removed": 1
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "columns": [
+        "requirement",
+        "compilation",
+        "passed_cases",
+        "failed_cases",
+        "public_guide_passed",
+        "public_guide_failed",
+        "skipped_cases"
+      ],
+      "rows": [
+        {
+          "requirement": "BusinessFeedbackOverview",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "BusinessRatingsSummary",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Mark_Delivered",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 2,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Mark_Picked_Up",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 2,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "My_Active_Deliveries",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "My_Delivery_History",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "My_Earnings",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "My_Rating_Summary",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Platform_Health_Snapshot",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Rate_Rider",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 2,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Recommended_Products",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Reconcile_Order_Totals",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "RiderPerformanceSummary",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Set_Rider_Availability",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "Submit_Feedback",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 2,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "TopRiders",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        },
+        {
+          "requirement": "ZoneDeliveryPerformance",
+          "compilation": "PASS",
+          "passed_cases": 1,
+          "failed_cases": 0,
+          "public_guide_passed": 1,
+          "public_guide_failed": 0,
+          "skipped_cases": 0
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "columns": [
+        "result_id",
+        "requirement",
+        "phase",
+        "case_name",
+        "status",
+        "error_number",
+        "detail"
+      ],
+      "rows": [
+        {
+          "result_id": 1,
+          "requirement": "createAllTables",
+          "phase": "SCHEMA",
+          "case_name": "25 table names; FK and CHECK constraints enabled",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Created exactly the 25 original tables."
+        },
+        {
+          "result_id": 2,
+          "requirement": "Test harness",
+          "phase": "ENVIRONMENT",
+          "case_name": "Database collation and CHAR(160)",
+          "status": "INFO",
+          "error_number": null,
+          "detail": "Collation=Arabic_CI_AS; CHAR(160) is NULL=0"
+        },
+        {
+          "result_id": 3,
+          "requirement": "BusinessFeedbackOverview",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 4,
+          "requirement": "BusinessRatingsSummary",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 5,
+          "requirement": "Mark_Delivered",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 6,
+          "requirement": "Mark_Picked_Up",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 7,
+          "requirement": "My_Active_Deliveries",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 8,
+          "requirement": "My_Delivery_History",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 9,
+          "requirement": "My_Earnings",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 10,
+          "requirement": "My_Rating_Summary",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 11,
+          "requirement": "Platform_Health_Snapshot",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 12,
+          "requirement": "Rate_Rider",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 13,
+          "requirement": "Recommended_Products",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 14,
+          "requirement": "Reconcile_Order_Totals",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 15,
+          "requirement": "RiderPerformanceSummary",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 16,
+          "requirement": "Set_Rider_Availability",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 17,
+          "requirement": "Submit_Feedback",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 18,
+          "requirement": "TopRiders",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 19,
+          "requirement": "ZoneDeliveryPerformance",
+          "phase": "COMPILATION",
+          "case_name": "CREATE OR ALTER and sp_refreshsqlmodule",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Object created and metadata refreshed in the isolated database."
+        },
+        {
+          "result_id": 20,
+          "requirement": "Public harness",
+          "phase": "HARNESS_DIAGNOSTIC",
+          "case_name": "Raw #Rows empty-difference JSON predicate",
+          "status": "INFO",
+          "error_number": null,
+          "detail": "Empty difference JSON=<NULL>; original IS NOT NULL predicate=0. Official Rows logic is used; the previous bug suspicion is withdrawn."
+        },
+        {
+          "result_id": 21,
+          "requirement": "BusinessRatingsSummary",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 22,
+          "requirement": "RiderPerformanceSummary",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 23,
+          "requirement": "ZoneDeliveryPerformance",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 24,
+          "requirement": "TopRiders",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 25,
+          "requirement": "BusinessFeedbackOverview",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 26,
+          "requirement": "Submit_Feedback",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 27,
+          "requirement": "Rate_Rider",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 28,
+          "requirement": "Recommended_Products",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 29,
+          "requirement": "Set_Rider_Availability",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 30,
+          "requirement": "My_Active_Deliveries",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 31,
+          "requirement": "Mark_Picked_Up",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 32,
+          "requirement": "Mark_Delivered",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 33,
+          "requirement": "My_Earnings",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 34,
+          "requirement": "My_Rating_Summary",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 35,
+          "requirement": "My_Delivery_History",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 36,
+          "requirement": "Reconcile_Order_Totals",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 37,
+          "requirement": "Platform_Health_Snapshot",
+          "phase": "CONTRACT",
+          "case_name": "Object type, parameters and exact output metadata",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 38,
+          "requirement": "BusinessRatingsSummary",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.2.c: BusinessRatingsSummary averages feedback per business",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 39,
+          "requirement": "RiderPerformanceSummary",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.2.f: RiderPerformanceSummary lists every rider with completed deliveries and rating",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 40,
+          "requirement": "ZoneDeliveryPerformance",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.2.h: ZoneDeliveryPerformance counts Delivered deliveries per zone",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 41,
+          "requirement": "TopRiders",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.4.m: TopRiders ranks riders by deliveries delivered in the period",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 42,
+          "requirement": "BusinessFeedbackOverview",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.5.g: BusinessFeedbackOverview with star breakdown",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 43,
+          "requirement": "Submit_Feedback",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.6.l-1: Submit_Feedback stores feedback for a Delivered SubOrder",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 44,
+          "requirement": "Submit_Feedback",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.6.l-2: Submit_Feedback returns -2 for a second feedback, -4 for a SubOrder not delivered and -1 for a rating of 6",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 45,
+          "requirement": "Rate_Rider",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.6.m-1: Rate_Rider stores the rider rating",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 46,
+          "requirement": "Rate_Rider",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.6.m-2: Rate_Rider returns -2 for a second rating, -4 for a SubOrder not delivered and -1 for a rating of 0",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 47,
+          "requirement": "Recommended_Products",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.6.q: Recommended_Products: unseen products of ordered categories in the active address zone, most ordered category first",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 48,
+          "requirement": "Set_Rider_Availability",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.a: Set_Rider_Availability makes a rider available; -3 for a user who is not a rider",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 49,
+          "requirement": "My_Active_Deliveries",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.b: My_Active_Deliveries lists Assigned and Picked Up deliveries",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 50,
+          "requirement": "Mark_Picked_Up",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.c-1: Mark_Picked_Up updates the delivery, the SubOrder and the order",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 51,
+          "requirement": "Mark_Picked_Up",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.c-2: Mark_Picked_Up returns -4 for Delivered, Cancelled and already Picked Up deliveries",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 52,
+          "requirement": "Mark_Delivered",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.d-1: Mark_Delivered stamps delivered_at, computes tracking_time and recomputes the order",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 53,
+          "requirement": "Mark_Delivered",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.d-2: Mark_Delivered returns -4 for a delivery that was not picked up",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 54,
+          "requirement": "My_Earnings",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.e: My_Earnings for September (80% of the fees of delivered deliveries)",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 55,
+          "requirement": "My_Rating_Summary",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.f: My_Rating_Summary with star breakdown",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 56,
+          "requirement": "My_Delivery_History",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.7.g: My_Delivery_History lists Delivered and Cancelled deliveries assigned in the range",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 57,
+          "requirement": "Reconcile_Order_Totals",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.8.b: Reconcile_Order_Totals is empty on consistent data and reports tampered orders",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 58,
+          "requirement": "Platform_Health_Snapshot",
+          "phase": "PUBLIC_GUIDE",
+          "case_name": "PU-4.8.d: Platform_Health_Snapshot on the seed data",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 59,
+          "requirement": "Test harness",
+          "phase": "HARNESS_CONTROL",
+          "case_name": "Official public comparison helper accepts equal and empty row sets",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 60,
+          "requirement": "Test harness",
+          "phase": "HARNESS_CONTROL",
+          "case_name": "Official public comparison helper still rejects genuinely different rows",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. "
+        },
+        {
+          "result_id": 61,
+          "requirement": "Test harness",
+          "phase": "HARNESS_CONTROL",
+          "case_name": "Original public #Rows predicate has NULL for equal EXCEPT sets",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "Assertions completed. Original helper missing=<NULL>; extra=<NULL>"
+        },
+        {
+          "result_id": 62,
+          "requirement": "Test harness",
+          "phase": "CLEANUP",
+          "case_name": "Drop only the database created by this run",
+          "status": "PASS",
+          "error_number": null,
+          "detail": "LocalDeliveryMarketplace_Team_147_S5_TEST"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "messages": [
+    "Changed database context to 'master'.",
+    "The module 'Begin' depends on the missing object 'audit_public.ResetData'. The module will still be created; however, it cannot run successfully until the object exists.",
+    "The module 'ResetData' depends on the missing object 'audit_public.SeedData'. The module will still be created; however, it cannot run successfully until the object exists.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Warning: Null value is eliminated by an aggregate or other SET operation.",
+    "Changed database context to 'master'."
+  ],
+  "finished_at": "2026-11-19T23:06:44.0360365+04:00",
+  "duration_seconds": 7.532
+}
