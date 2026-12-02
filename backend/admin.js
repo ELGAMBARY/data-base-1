@@ -12,6 +12,8 @@ router.use(async(req,res,next)=>{
   if(!recordset.length) throw problem(403,'This admin account is unavailable. Contact the team administrator.');
   req.admin=recordset[0]; next();
 });
+// Student 2: vouchers, blacklist, dashboard, zones and insights (3.2e, 3.2f, 3.3).
+router.use(require('./student2'));
 router.get('/workspace',async(req,res)=>{
   const elevated=req.admin.role==='Super Admin';
   const pool=await connectDB();
