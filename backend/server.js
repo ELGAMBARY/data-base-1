@@ -29,6 +29,8 @@ app.post('/api/login',rateLimit({windowMs:60000,limit:25,message:{message:'Wait 
 });
 app.post('/api/logout',(req,res,next)=>req.session.destroy(err=>err?next(err):res.clearCookie('droply.sid').json({ok:true})));
 app.use('/api/admin',require('./admin'));
+app.use('/api/partner', require('./partner'));
+app.use('/api/rider', require('./rider'));
 app.use('/api',(req,res)=>res.status(404).json({message:'This feature has not been integrated.'}));
 app.use((err,req,res,next)=>{if(res.headersSent)return next(err);res.status(err.status||503).json({message:err.publicMessage||'Quick Bite could not complete the request. Check the connection and try again.'});});
 if(require.main===module)app.listen(Number(process.env.PORT)||5000,'127.0.0.1',()=>console.log('Quick Bite API ready.'));
