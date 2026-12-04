@@ -10,7 +10,7 @@ const config=sqlLogin?{
   database, user: process.env.DB_USER, password: process.env.DB_PASSWORD,
   options: { encrypt: false, trustServerCertificate: true }
 }:{
-  server: process.env.DB_SERVER || 'localhost\\SQLEXPRESS',
+  server: process.env.DB_SERVER || 'localhost',
   database,
   driver: 'ODBC Driver 18 for SQL Server',
   options: { trustedConnection: true, trustServerCertificate: true }
