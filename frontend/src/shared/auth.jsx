@@ -6,27 +6,23 @@ import {ErrorState, Loading} from './ui';
 const Context = createContext(null);
 export const useAuth = () => useContext(Context);
 export function AuthProvider({children}) {
-  const [actor, setActor] = useState(null);
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState('');
-  const [attempt, setAttempt] = useState(0);
+  const [actor, setActor] = useState(null), [ready, setReady] = useState(false), [error, setError] = useState(''), [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
-    function expire() {setActor(null);}
+    const expire = () => setActor(null);
     window.addEventListener('droply:expired', expire);
-    api('/session').then(value => {if (live) {setActor(value); setReady(true); setError('');}})
-      .catch(e => {if (live) setError(e.message);});
-    return () => {live = false; window.removeEventListener('droply:expired', expire);};
-  }, [attempt]);
-  async function login(values) {setActor(await api('/login', values));}
-  async function logout() {await api('/logout', {}); setActor(null);}
-  if (error) return <ErrorState message={error} retry={() => setAttempt(n => n + 1)} />;
-  if (!ready) return <Loading />;
-  return <Context.Provider value={{actor, login, logout}}>{children}</Context.Provider>;
+    api('/session').then(value => {if(live){setActor(value);setReady(true);setError('');}}).catch(e=>{if(live){setError(e.message);setReady(true);}});
+    return ()=>{live=false;window.removeEventListener('droply:expired',expire);};
+  },[attempt]);
+  async function login(values,role='admin') {const path=role==='admin'?'/login':`/auth/${role}/login`;setActor(await api(path,values));}
+  async function logout(){await api('/logout',{});setActor(null);}
+  if(error)return <ErrorState message={error} retry={()=>{setReady(false);setError('');setAttempt(n=>n+1);}}/>;
+  if(!ready)return <Loading/>;
+  return <Context.Provider value={{actor,login,logout}}>{children}</Context.Provider>;
 }
-export function ProtectedRoute({role, children}) {
-  const {actor} = useAuth();
-  if (!actor) return <Navigate to="/login" replace />;
-  if (actor.role !== role) return <ErrorState message="Your account cannot open this workspace." />;
+export function ProtectedRoute({role,children}){
+  const {actor}=useAuth();
+  if(!actor)return <Navigate to={role==='Admin'?'/login':`/${role.toLowerCase()}/access`} replace/>;
+  if(actor.role!==role)return <Navigate to={actor.role==='Admin'?'/admin':`/${actor.role.toLowerCase()}`} replace/>;
   return children;
 }
