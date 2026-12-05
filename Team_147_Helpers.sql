@@ -1,13 +1,12 @@
 /*
     Team 147 - website helper objects (h_*)
 
-    The backend (the .js files in backend/) reads these small views and functions.
-    Run after Team_147.sql:
-        sqlcmd ... -d LocalDeliveryMarketplace_Team_147 -i Team_147_Helpers.sql
+    The website backend (the .js files in backend/) reads these small views and functions.
+    Run after the given database script and seed_data.sql, on the same database.
 
     Safe to run more than once: every object uses CREATE OR ALTER.
 */
-USE LocalDeliveryMarketplace_Team_147;
+USE LocalDeliveryMarketplace_Team_00;
 GO
 
 -- Login: user id for a username (server.js).
