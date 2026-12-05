@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {useLocation} from 'react-router-dom';
 import {Clock,RotateCcw,XCircle,Eye} from 'lucide-react';
 import {api} from '../../shared/api';
@@ -30,10 +30,8 @@ export default function Orders(){
   const list=useData('/customer/orders'),addresses=useData('/customer/addresses-list'),{reloadHome}=useCustomer();
   const location=useLocation();
   const [open,setOpen]=useState(null),[cancelling,setCancelling]=useState(null),[repeating,setRepeating]=useState(null);
-  const [addressId,setAddressId]=useState(''),[toast,setToast]=useState('');
+  const [addressId,setAddressId]=useState(''),[toast,setToast]=useState(location.state?.placed||'');
   const [busy,setBusy]=useState(false),[confirmError,setConfirmError]=useState('');
-
-  useEffect(()=>{if(location.state?.placed)setToast(location.state.placed);},[location.state]);
 
   async function cancel(){
     setBusy(true);setConfirmError('');
@@ -42,6 +40,7 @@ export default function Orders(){
     catch(x){setConfirmError(x.message);}finally{setBusy(false);}
   }
   async function reorder(){
+    if(!addressId){setConfirmError('Choose one of your addresses for the new cart.');return;}
     setBusy(true);setConfirmError('');
     try{const r=await api(`/customer/orders/${repeating.order_id}/reorder`,{address_id:addressId});
       setRepeating(null);setToast(r.message);}
@@ -78,7 +77,7 @@ export default function Orders(){
       description={`This cannot be undone. About ${money(Number(cancelling.total_amount)-Number(cancelling.refunded_amount||0))} will be refunded. Card and wallet payments go back to your wallet.`}/>}
 
     {repeating&&<Confirmation title={`Order #${repeating.order_id} again?`} confirmLabel="Create the new cart"
-      busy={busy||!addressId} error={confirmError} onConfirm={reorder} onClose={()=>setRepeating(null)}
+      busy={busy} error={confirmError} onConfirm={reorder} onClose={()=>setRepeating(null)}
       description="A new cart is created with the products of this order that are still available.">
       <Select label="Deliver to" value={addressId} onChange={e=>setAddressId(e.target.value)} required>
         <option value="" disabled>Choose one of your addresses</option>

@@ -9,20 +9,12 @@ import {SearchSelect} from './shared/ui';
 import BusinessList from './admin/BusinessList';
 vi.mock('./shared/auth',()=>({useAuth:()=>({actor:null})}));
 afterEach(cleanup);
-test('start page exposes the live workspace and identifies all pending roles',()=>{
+test('start page links every role to its sign-in page',()=>{
   render(<MemoryRouter><Start/></MemoryRouter>);
-  expect(screen.getAllByText('Pending integration')).toHaveLength(2);
+  expect(screen.queryByText('Pending integration')).toBeNull();
   expect(screen.getByRole('link',{name:/^Admin Sign in$/i}).getAttribute('href')).toBe('/login');
-});
-test('pending workspaces explain access on demand without offering a sign-in link',()=>{
-  render(<MemoryRouter><Start/></MemoryRouter>);
-  for(const name of ['Partner','Rider']){
-    const details=screen.getByText(name,{selector:'strong'}).closest('details');
-    const summary=details.querySelector('summary');
-    expect(details.open).toBe(false);fireEvent.click(summary);expect(details.open).toBe(true);
-    expect(details.querySelector('p').textContent.length).toBeGreaterThan(0);
-    expect(details.querySelector('a')).toBeNull();fireEvent.click(summary);expect(details.open).toBe(false);
-  }
+  expect(screen.getByRole('link',{name:/Partner/i}).getAttribute('href')).toBe('/partner/access');
+  expect(screen.getByRole('link',{name:/Rider/i}).getAttribute('href')).toBe('/rider/access');
 });
 test('customer card opens customer login and registration',()=>{
   render(<MemoryRouter><Start/></MemoryRouter>);

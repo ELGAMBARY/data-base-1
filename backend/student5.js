@@ -65,7 +65,8 @@ router.post('/cart/items',async(req,res)=>{
     {name:'cart_id',type:sql.Int,value:cartId},{name:'product_id',type:sql.Int,value:productId},
     {name:'quantity',type:sql.Int,value:quantity},{name:'notes',type:sql.VarChar(255),value:b.notes?String(b.notes).trim():null}
   ],{'-1':'This product is not available. Refresh the page.',
-     '-4':'Your cart is already checked out. Create a new cart.',
+     '-3':'Your account is blacklisted, so you cannot add to a cart. Contact support.',
+     '-4':'This product or its business is not available right now. Choose another product, or refresh if your cart was already checked out.',
      '-5':'This business does not deliver to your active address.',
      '-6':'You can have at most 10 of one product. Lower the quantity.'});
   res.status(201).json({message:'Added to your cart.'});
@@ -77,6 +78,7 @@ router.post('/cart/items/:id/remove',async(req,res)=>{
   await procedure(req.pool,'Remove_From_Cart',[
     {name:'cart_id',type:sql.Int,value:cartId},{name:'product_id',type:sql.Int,value:productId}
   ],{'-1':'This product is no longer in your cart. Refresh the page.',
+     '-3':'Your account is blacklisted, so you cannot change your cart. Contact support.',
      '-4':'Your cart is already checked out.'});
   res.json({message:'Removed from your cart.'});
 });
@@ -123,10 +125,12 @@ router.post('/checkout',async(req,res)=>{
   await procedure(req.pool,'Checkout_Cart',[
     {name:'cart_id',type:sql.Int,value:cartId},{name:'voucher_id',type:sql.Int,value:voucherId},
     {name:'payment_method',type:sql.VarChar(20),value:method},{name:'card_id',type:sql.Int,value:cardId}
-  ],{'-1':'Some checkout details are not valid. Check your payment method and voucher.',
-     '-4':'This cart is already checked out. Refresh the page.',
+  ],{'-1':'Some checkout details are not valid. Check your payment method and that the voucher has not expired.',
+     '-3':'This voucher is not yours or your account is blacklisted, so the order cannot be placed. Remove the voucher or contact support.',
+     '-4':'A product in your cart is unavailable or its business is closed right now. Remove that product or try again during opening hours. If you already placed this order, refresh the page.',
      '-5':'A business in your cart no longer delivers to your address.',
      '-7':'Payment failed. Check your wallet balance or choose another method.',
+     '-8':'No rider is available in your zone right now. Try again in a few minutes.',
      '-9':'Your cart is empty.'});
   res.status(201).json({message:'Order placed.'});
 });
@@ -173,6 +177,8 @@ router.post('/orders/:id/reorder',async(req,res)=>{
   await procedure(req.pool,'Reorder',[
     {name:'order_id',type:sql.Int,value:orderId},{name:'address_id',type:sql.Int,value:addressId}
   ],{'-1':'This order cannot be repeated. Refresh the page.',
+     '-3':'This address is not yours or your account is blacklisted. Choose one of your addresses or contact support.',
+     '-4':'None of the products of this order are available now.',
      '-2':'You already have an open cart for that address.',
      '-5':'That address is in a different zone from this order.',
      '-9':'None of the products of this order are available now.'});
