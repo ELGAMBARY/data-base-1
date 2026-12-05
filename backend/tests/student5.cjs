@@ -1,10 +1,10 @@
 // Student 5 HTTP + SQL Server workflow test: cart, checkout, orders, cancel, reorder, feedback, rider rating.
-// Builds a disposable database from Team_147.sql (or SCHEMA_SQL), creates its own fixture data, and drops the database at the end.
-// Windows: run from backend with `node --test tests/student5.cjs`. Docker/Mac: set DB_USER and DB_PASSWORD first.
+// Builds a disposable database from the given course script (SCHEMA_SQL, e.g. MS3_Database_Solution.sql),
+// creates its own fixture data (SEED_SQL is optional), and drops the database at the end.
+// Windows: set SCHEMA_SQL, then run `node --test tests/student5.cjs` from backend. Docker/Mac: also set DB_USER and DB_PASSWORD.
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const path=require('node:path');
 const {randomUUID}=require('node:crypto');
 const db='QuickBiteS5_'+randomUUID().replaceAll('-','');
 process.env.DB_NAME=db;
@@ -16,7 +16,7 @@ function masterConfig(){
   return {server:process.env.DB_SERVER||'localhost\\SQLEXPRESS',database:'master',requestTimeout:120000,driver:'ODBC Driver 18 for SQL Server',options:{trustedConnection:true,trustServerCertificate:true}};
 }
 
-test('Student 5 customer cart, checkout, orders and feedback workflows',async()=>{
+test('Student 5 customer cart, checkout, orders and feedback workflows',{skip:!process.env.SCHEMA_SQL&&'Set SCHEMA_SQL to the course database script.'},async()=>{
   const master=await new sql.ConnectionPool(masterConfig()).connect();
   let created=false,server,pool;
   try{
@@ -24,12 +24,10 @@ test('Student 5 customer cart, checkout, orders and feedback workflows',async()=
     pool=await connectDB();
     const query=async(s,inputs={})=>{const r=pool.request();for(const [k,[t,v]] of Object.entries(inputs))r.input(k,t,v);return (await r.query(s)).recordset;};
     const exec=async s=>(await query(`DECLARE @c INT; ${s}; SELECT @c AS code`))[0].code;
-    const schema=fs.readFileSync(process.env.SCHEMA_SQL||path.join(__dirname,'..','..','Team_147.sql'),'utf8')
+    const schema=fs.readFileSync(process.env.SCHEMA_SQL,'utf8')
       .replace(/^\s*CREATE DATABASE \w+;\s*$/gim,'').replace(/^\s*USE \w+;\s*$/gim,'');
     for(const batch of schema.split(/^\s*GO\s*$/im))if(batch.trim())await pool.request().batch(batch.trim());
     if(process.env.SEED_SQL)for(const batch of fs.readFileSync(process.env.SEED_SQL,'utf8').replace(/^\s*USE \w+;\s*$/gim,'').split(/^\s*GO\s*$/im))if(batch.trim())await pool.request().batch(batch.trim());
-    // The CMS script ships h_GetUserId; define it only when this run uses the team script alone.
-    await pool.request().batch(`IF OBJECT_ID('dbo.h_GetUserId') IS NULL EXEC('CREATE FUNCTION dbo.h_GetUserId(@username VARCHAR(30)) RETURNS INT AS BEGIN RETURN (SELECT user_id FROM dbo.Users WHERE username=@username) END')`);
 
     // ---- fixture -------------------------------------------------------------------------
     const tag=randomUUID().slice(0,6);

@@ -1,7 +1,8 @@
 // Student 5: cart, checkout, orders and feedback (3.5d, 3.5e, 3.6c, 3.6d, 3.6e).
 // Mounted by customer.js, which already checked that the signed-in user is an Active customer.
 // The customer id ALWAYS comes from the session (req.actorId), never from the browser.
-// Every change goes through the Milestone 2 procedure; the queries here only read the customer's own rows.
+// Every change goes through the Milestone 2 procedure. Reads use the helpers of the given database script
+// (h_MyActiveCart, h_CartItems, h_MyVouchers, h_MyCards, h_OrderSubOrders) and only the customer's own rows.
 const express=require('express');
 const {sql}=require('./db');
 const {problem}=require('./shared/errors');
@@ -23,25 +24,23 @@ async function activeAddress(req){
     FROM dbo.Address a JOIN dbo.Zone z ON z.zone_id=a.zone_id WHERE a.customer_id=@me AND a.is_active=1`);
   return r.recordset[0]||null;
 }
-// The Active cart of my active address (the same rule Create_Cart uses).
+// The Active cart of my active address.
 async function activeCart(req,address){
   if(!address)return null;
-  const r=await run(req,`SELECT TOP 1 cart_id,created_at FROM dbo.Cart
-    WHERE customer_id=@me AND address_id=@a AND status='Active' ORDER BY cart_id DESC`,{a:[sql.Int,address.address_id]});
-  return r.recordset[0]||null;
+  const r=await run(req,'SELECT dbo.h_MyActiveCart(@me) AS cart_id');
+  return r.recordset[0]?.cart_id?{cart_id:r.recordset[0].cart_id}:null;
 }
 const OPEN_NOW=`CAST(CASE WHEN b.opening_hour<=b.closing_hour
     THEN CASE WHEN CAST(GETDATE() AS time)>=b.opening_hour AND CAST(GETDATE() AS time)<b.closing_hour THEN 1 ELSE 0 END
     ELSE CASE WHEN CAST(GETDATE() AS time)>=b.opening_hour OR CAST(GETDATE() AS time)<b.closing_hour THEN 1 ELSE 0 END END AS bit)`;
 async function cartItems(req,cartId){
-  const r=await run(req,`SELECT ci.product_id,p.name AS product_name,ci.quantity,ci.notes,p.price,p.discount_amount,
-      CAST(p.price-p.discount_amount AS DECIMAL(10,2)) AS unit_price,
-      CAST(ci.quantity*(p.price-p.discount_amount) AS DECIMAL(10,2)) AS line_total,
-      b.business_id,b.name AS business_name,b.zone_id,
-      CAST(CASE WHEN p.is_available=1 AND b.status='Active' THEN 1 ELSE 0 END AS bit) AS is_orderable,${OPEN_NOW} AS is_open
-    FROM dbo.CartItem ci JOIN dbo.Cart c ON c.cart_id=ci.cart_id
-    JOIN dbo.Product p ON p.product_id=ci.product_id JOIN dbo.Business b ON b.business_id=p.business_id
-    WHERE ci.cart_id=@cart AND c.customer_id=@me ORDER BY b.name,p.name`,{cart:[sql.Int,cartId]});
+  const r=await run(req,`SELECT ci.product_id,ci.product_name,ci.quantity,ci.notes,
+      CAST(ci.unit_price AS DECIMAL(10,2)) AS unit_price,CAST(ci.line_total AS DECIMAL(10,2)) AS line_total,
+      ci.business_id,ci.business_name,b.zone_id,
+      CAST(CASE WHEN ci.is_available=1 AND b.status='Active' THEN 1 ELSE 0 END AS bit) AS is_orderable,${OPEN_NOW} AS is_open
+    FROM dbo.h_CartItems(@cart) ci JOIN dbo.Business b ON b.business_id=ci.business_id
+    WHERE EXISTS(SELECT 1 FROM dbo.Cart c WHERE c.cart_id=@cart AND c.customer_id=@me)
+    ORDER BY ci.business_name,ci.product_name`,{cart:[sql.Int,cartId]});
   return r.recordset;
 }
 // How the total is built: one part per business, each with its own delivery fee (as Checkout_Cart charges it).
@@ -56,8 +55,7 @@ async function breakdown(req,items,address,voucherId){
   const subtotal=money(businesses.reduce((s,b)=>s+b.subtotal,0)),fees=money(fee*businesses.length);
   let discount=0,voucher=null;
   if(voucherId){
-    const v=await run(req,`SELECT voucher_id,promo_code,is_percentage,amount,expiry_date FROM dbo.Voucher
-      WHERE voucher_id=@v AND customer_id=@me AND status='Unused' AND expiry_date>=CAST(GETDATE() AS date)`,{v:[sql.Int,voucherId]});
+    const v=await run(req,'SELECT voucher_id,promo_code,is_percentage,amount,expiry_date FROM dbo.h_MyVouchers(@me) WHERE voucher_id=@v',{v:[sql.Int,voucherId]});
     voucher=v.recordset[0];
     if(!voucher)throw problem(422,'This voucher cannot be used. It may be used already or expired. Choose another voucher.');
     const d=await run(req,'SELECT dbo.Calculate_Voucher_Discount(@v,@s) AS discount',{v:[sql.Int,voucherId],s:[sql.Decimal(10,2),subtotal]});
@@ -73,15 +71,14 @@ router.get('/cart',async(req,res)=>{
   if(!address)return res.json({address:null,cart:null,items:[],summary:null,vouchers:[],cards:[]});
   const cart=await activeCart(req,address);
   const items=cart?await cartItems(req,cart.cart_id):[];
-  const extra=await run(req,`SELECT voucher_id,promo_code,is_percentage,amount,expiry_date FROM dbo.Voucher
-      WHERE customer_id=@me AND status='Unused' AND expiry_date>=CAST(GETDATE() AS date) ORDER BY expiry_date;
-    SELECT card_id,RIGHT(RTRIM(card_no),4) AS last4,card_holder_name,expiration_date FROM dbo.Card
-      WHERE customer_id=@me AND expiration_date>=CAST(GETDATE() AS date) ORDER BY card_id DESC;
-    SELECT wallet_balance FROM dbo.Customer WHERE customer_id=@me`);
+  const extra=await run(req,`SELECT voucher_id,promo_code,is_percentage,amount,expiry_date FROM dbo.h_MyVouchers(@me) ORDER BY expiry_date;
+    SELECT card_id,last_four_digits AS last4,card_holder_name,expiration_date FROM dbo.h_MyCards(@me)
+      WHERE expiration_date>=CAST(GETDATE() AS date) ORDER BY card_id DESC;
+    SELECT wallet_balance FROM dbo.h_CustomerProfile(@me)`);
   res.json({address,cart,items,summary:await breakdown(req,items,address,null),
     vouchers:extra.recordsets[0],cards:extra.recordsets[1],wallet_balance:extra.recordsets[2][0]?.wallet_balance??0});
 });
-const CREATE_CART_MESSAGES={'-1':'Your customer account could not be found. Sign in again.','-3':BLACKLISTED,
+const CREATE_CART_MESSAGES={'-1':'Choose an active address first. Your cart is delivered to your active address.','-3':BLACKLISTED,
   '-4':'Choose an active address first. Your cart is delivered to your active address.','-2':'You already have a cart for your active address.'};
 router.post('/cart',async(req,res)=>{
   await procedure(req.pool,'Create_Cart',[{name:'customer_id',type:sql.Int,value:req.actorId}],CREATE_CART_MESSAGES);
@@ -171,17 +168,16 @@ router.get('/orders',async(req,res)=>{
       FROM dbo.My_Order_History(@me) h JOIN dbo.Orders o ON o.order_id=h.order_id JOIN dbo.Cart c ON c.cart_id=o.cart_id
       JOIN dbo.Address a ON a.address_id=c.address_id LEFT JOIN dbo.Payment p ON p.order_id=h.order_id
       ORDER BY h.order_date DESC,h.order_id DESC;
-    SELECT s.suborder_id,s.order_id,s.status,s.total_price,s.delivery_fee,b.business_id,b.name AS business_name,b.expected_delivery_time,
-        o.order_date,o.zone_id,z.zone_name,zp.avg_tracking_time AS zone_avg_minutes,
-        d.delivery_id,d.assigned_at,d.picked_up_at,d.delivered_at,d.tracking_time,d.rider_rating,
-        LTRIM(RTRIM(ru.first_name+' '+ru.last_name)) AS rider_name,
+    SELECT s.suborder_id,h.order_id,s.status,s.total_price,s.delivery_fee,s.business_id,s.business_name,s.expected_delivery_time,
+        h.order_date,o.zone_id,h.zone_name,zp.avg_tracking_time AS zone_avg_minutes,
+        s.delivery_id,s.assigned_at,s.picked_up_at,s.delivered_at,d.tracking_time,s.rider_rating,s.rider_name,
         f.feedback_id,f.rating AS feedback_rating,f.headline AS feedback_headline
-      FROM dbo.SubOrder s JOIN dbo.Orders o ON o.order_id=s.order_id JOIN dbo.Cart c ON c.cart_id=o.cart_id
-      JOIN dbo.Business b ON b.business_id=s.business_id JOIN dbo.Zone z ON z.zone_id=o.zone_id
+      FROM dbo.My_Order_History(@me) h CROSS APPLY dbo.h_OrderSubOrders(h.order_id) s
+      JOIN dbo.Orders o ON o.order_id=h.order_id
       LEFT JOIN dbo.ZoneDeliveryPerformance zp ON zp.zone_id=o.zone_id
-      LEFT JOIN dbo.Delivery d ON d.suborder_id=s.suborder_id LEFT JOIN dbo.Users ru ON ru.user_id=d.rider_id
+      LEFT JOIN dbo.Delivery d ON d.delivery_id=s.delivery_id
       LEFT JOIN dbo.Feedback f ON f.suborder_id=s.suborder_id
-      WHERE c.customer_id=@me ORDER BY s.order_id,b.name;
+      ORDER BY h.order_id,s.business_name;
     SELECT ci.cart_id,ci.product_id,p.name AS product_name,ci.quantity,ci.unit_price,p.business_id
       FROM dbo.CartItem ci JOIN dbo.Cart c ON c.cart_id=ci.cart_id JOIN dbo.Product p ON p.product_id=ci.product_id
       WHERE c.customer_id=@me AND c.status='Checked Out';
@@ -228,7 +224,8 @@ router.post('/orders/:id/reorder',async(req,res)=>{
     {'-1':'This order or address could not be found. Refresh the page.','-3':'This address is not yours, or your account is blacklisted. Choose one of your addresses or contact support.',
      '-5':'This address is in a different zone from the original order. Choose an address in the same zone.',
      '-2':'You already have an open cart for that address. Check it out or empty it first.',
-     '-4':'None of the products of this order are available anymore. Browse the business for new items.'});
+     '-4':'None of the products of this order are available anymore. Browse the business for new items.',
+     '-9':'None of the products of this order are available anymore. Browse the business for new items.'});
   res.json({message:'The available products were added to a new cart for that address. It is now your active address. Review the cart and check out.'});
 });
 
@@ -250,7 +247,7 @@ router.post('/suborders/:id/rate-rider',async(req,res)=>{
   if(!Number.isInteger(rating)||rating<1||rating>5)throw problem(400,'Choose a rider rating from 1 to 5 stars.');
   await ownDeliveredPart(req,suborderId);
   await procedure(req.pool,'Rate_Rider',[{name:'suborder_id',type:sql.Int,value:suborderId},{name:'rider_rating',type:sql.Int,value:rating}],
-    {'-1':'Choose a rider rating from 1 to 5.','-4':'You can rate the rider only after this part is delivered.','-9':'This part had no rider to rate.','-2':'You already rated the rider for this part.'});
+    {'-1':'Choose a rider rating from 1 to 5.','-4':'You can rate the rider only after this part is delivered by a rider.','-9':'This part had no rider to rate.','-2':'You already rated the rider for this part.'});
   res.status(201).json({message:'Thank you. Your rider rating was saved.'});
 });
 module.exports=router;
