@@ -1,15 +1,15 @@
 import {useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {motion,useScroll,useTransform,useSpring,useReducedMotion} from 'motion/react';
-import {ArrowRight,ArrowDownRight,ArrowUpRight,Store,Bike,ShoppingBag,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ArrowDownRight,ArrowUpRight,Store,Bike,ShoppingBag,ShieldCheck,Plus} from 'lucide-react';
 import {Brand} from './shared/Layout';
 import './campaign.css';
 
 const roles=[
   {name:'Admin',icon:ShieldCheck},
   {name:'Customer',icon:ShoppingBag,to:'/customer/access'},
-  {name:'Partner',icon:Store,to:'/partner/access'},
-  {name:'Rider',icon:Bike,to:'/rider/access'}
+  {name:'Partner',icon:Store,note:'Business partners will be able to register and sign in here once their workspace is connected.'},
+  {name:'Rider',icon:Bike,note:'Rider sign-in and registration are pending. This workspace is not open yet.'}
 ];
 function TicketArt({icon:Icon}) {
   return <div className="ticket-art" aria-hidden="true"><i/><Icon strokeWidth={1.45}/></div>;
@@ -35,8 +35,9 @@ export default function Landing(){
       <motion.img className="signature-food" src="/images/hot-honey.webp" alt="Hot-honey chicken on sesame brioche with dill pickles and purple slaw" width="1254" height="1254" fetchPriority="high" style={animate?{y,scale,rotate}:undefined}/>
       <div className="food-caption"><i aria-hidden="true"/>Hot-honey chicken <span>Sesame brioche · Dill pickle</span></div></div></section>
     <section id="workspaces" tabIndex={-1}><div className="section-head"><h2>Pick your <br/>workspace<span>.</span></h2></div><div className="role-deck">
-    {roles.map(({name,icon,to},i)=><motion.div {...enter(i)} className={'role-piece '+name.toLowerCase()} key={name}>
-      <Link to={to||'/login'}><TicketArt icon={icon}/><strong>{name}</strong><span className="card-action">{to?'Login / Register':'Sign in'} <ArrowRight/></span></Link></motion.div>)}</div></section></main>
+    {roles.map(({name,icon,note,to},i)=><motion.div {...enter(i)} className={'role-piece '+name.toLowerCase()} key={name}>
+      {i===0||to?<Link to={to||'/login'}><TicketArt icon={icon}/><strong>{name}</strong><span className="card-action">{to?'Login / Register':'Sign in'} <ArrowRight/></span></Link>:
+      <details><summary><TicketArt icon={icon}/><strong>{name}</strong><small>Pending integration</small><span className="card-action">Login / Register <Plus size={16}/></span></summary><p>{note}</p></details>}</motion.div>)}</div></section></main>
     <footer><Brand/><p>Good food. Zero wait.</p><a href="#workspaces">Workspaces ↑</a></footer></div>;
 }
 
