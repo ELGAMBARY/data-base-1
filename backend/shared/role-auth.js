@@ -6,7 +6,8 @@ function requireRole(role) {
     if(req.session.actor.role!==role) throw problem(403,'This workspace is only available to '+role.toLowerCase()+' accounts.');
     const pool=await connectDB();
     const request=pool.request().input('id',sql.Int,req.session.actor.id);
-    const query=role==='Partner'?"SELECT p.partner_id FROM dbo.Partner p JOIN dbo.Users u ON u.user_id=p.partner_id WHERE p.partner_id=@id AND u.account_status='Active'":
+    const query=role==='Customer'?"SELECT c.customer_id FROM dbo.Customer c JOIN dbo.Users u ON u.user_id=c.customer_id WHERE c.customer_id=@id AND u.account_status='Active'":
+      role==='Partner'?"SELECT p.partner_id FROM dbo.Partner p JOIN dbo.Users u ON u.user_id=p.partner_id WHERE p.partner_id=@id AND u.account_status='Active'":
       role==='Rider'?"SELECT rider_id FROM dbo.h_RiderProfile(@id) WHERE account_status='Active'":
       "SELECT admin_id FROM dbo.h_AdminProfile(@id) WHERE account_status='Active'";
     const result=await request.query(query);

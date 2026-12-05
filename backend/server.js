@@ -32,8 +32,8 @@ app.post('/api/login',rateLimit({windowMs:60000,limit:25,message:{message:'Wait 
 });
 app.post('/api/auth/:role/login',rateLimit({windowMs:60000,limit:25,message:{message:'Wait one minute before trying again.'}}),async(req,res)=>{
   const role=req.params.role;
-  const fn=role==='partner'?'PartnerLoginValidation':role==='rider'?'RiderLoginValidation':null;
-  const actorRole=role==='partner'?'Partner':role==='rider'?'Rider':null;
+  const fn=role==='partner'?'PartnerLoginValidation':role==='rider'?'RiderLoginValidation':role==='customer'?'CustomerLoginValidation':null;
+  const actorRole=role==='partner'?'Partner':role==='rider'?'Rider':role==='customer'?'Customer':null;
   const {username,password}=req.body||{};
   if(!fn||[username,password].some(v=>typeof v!=='string'||!v.length||v.length>30))throw problem(401,'Wrong username or password.');
   const result=await(await connectDB()).request().input('u',sql.VarChar(30),username).input('p',sql.VarChar(30),password)
@@ -44,11 +44,11 @@ app.post('/api/auth/:role/login',rateLimit({windowMs:60000,limit:25,message:{mes
 });
 app.post('/api/auth/:role/register',rateLimit({windowMs:60000,limit:10,message:{message:'Please wait before trying another registration.'}}),async(req,res)=>{
   const role=req.params.role, body=req.body||{};
-  if(!['partner','rider'].includes(role))throw problem(404,'This registration type is unavailable.');
+  if(!['partner','rider','customer'].includes(role))throw problem(404,'This registration type is unavailable.');
   const issue=accountError(body);if(issue)throw problem(400,issue);
   const pool=await connectDB();
-  if(role==='partner'){
-    await procedure(pool,'Partner_Register',[
+  if(role==='customer'||role==='partner'){
+    await procedure(pool,role==='customer'?'Customer_Register':'Partner_Register',[
       {name:'first_name',type:sql.VarChar(30),value:body.first_name.trim()},{name:'middle_name',type:sql.VarChar(30),value:body.middle_name||null},
       {name:'last_name',type:sql.VarChar(30),value:body.last_name.trim()},{name:'username',type:sql.VarChar(30),value:body.username.trim()},
       {name:'password',type:sql.VarChar(30),value:body.password},{name:'email',type:sql.VarChar(100),value:body.email.trim()},
@@ -71,6 +71,7 @@ app.post('/api/logout',(req,res,next)=>req.session.destroy(err=>err?next(err):re
 app.use('/api/admin',require('./admin'));
 app.use('/api/partner',require('./partner'));
 app.use('/api/rider',require('./rider'));
+app.use('/api/customer',require('./customer'));
 app.use('/api',(req,res)=>res.status(404).json({message:'This feature has not been integrated.'}));
 app.use((err,req,res,next)=>{if(res.headersSent)return next(err);res.status(err.status||503).json({message:err.publicMessage||'Quick Bite could not complete the request. Check the connection and try again.'});});
 if(require.main===module)app.listen(Number(process.env.PORT)||5000,'127.0.0.1',()=>console.log('Quick Bite API ready.'));

@@ -1,12 +1,12 @@
 import {useEffect,useState} from 'react';
 import {Link,Navigate,useNavigate,useParams} from 'react-router-dom';
-import {ArrowLeft,ArrowRight,Eye,EyeOff,Store,Bike} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Eye,EyeOff,Store,Bike,ShoppingBag} from 'lucide-react';
 import {Brand} from './shared/Layout';
 import {Button,Input,Select} from './shared/ui';
 import {api} from './shared/api';
 import {useAuth} from './shared/auth';
 
-const configs={partner:{title:'Business partner',icon:Store,description:'Manage your business, products, promotions, and performance.'},rider:{title:'Delivery rider',icon:Bike,description:'Manage your availability, active deliveries, and earnings.'}};
+const configs={customer:{title:'Customer',icon:ShoppingBag,description:'Browse nearby businesses, save your favorites, and manage your addresses and cards.'},partner:{title:'Business partner',icon:Store,description:'Manage your business, products, promotions, and performance.'},rider:{title:'Delivery rider',icon:Bike,description:'Manage your availability, active deliveries, and earnings.'}};
 export default function RoleAccess(){
   const {role='partner'}=useParams(),config=configs[role],navigate=useNavigate(),{actor,login}=useAuth();
   const [mode,setMode]=useState('login'),[zones,setZones]=useState([]),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[visible,setVisible]=useState(false);

@@ -11,18 +11,22 @@ vi.mock('./shared/auth',()=>({useAuth:()=>({actor:null})}));
 afterEach(cleanup);
 test('start page exposes the live workspace and identifies all pending roles',()=>{
   render(<MemoryRouter><Start/></MemoryRouter>);
-  expect(screen.getAllByText('Pending integration')).toHaveLength(3);
+  expect(screen.getAllByText('Pending integration')).toHaveLength(2);
   expect(screen.getByRole('link',{name:/^Admin Sign in$/i}).getAttribute('href')).toBe('/login');
 });
 test('pending workspaces explain access on demand without offering a sign-in link',()=>{
   render(<MemoryRouter><Start/></MemoryRouter>);
-  for(const name of ['Customer','Partner','Rider']){
+  for(const name of ['Partner','Rider']){
     const details=screen.getByText(name,{selector:'strong'}).closest('details');
     const summary=details.querySelector('summary');
     expect(details.open).toBe(false);fireEvent.click(summary);expect(details.open).toBe(true);
     expect(details.querySelector('p').textContent.length).toBeGreaterThan(0);
     expect(details.querySelector('a')).toBeNull();fireEvent.click(summary);expect(details.open).toBe(false);
   }
+});
+test('customer card opens customer login and registration',()=>{
+  render(<MemoryRouter><Start/></MemoryRouter>);
+  expect(screen.getByRole('link',{name:/Customer/i}).getAttribute('href')).toBe('/customer/access');
 });
 test('zone search clears a stale selection and explains empty results',()=>{
   render(<SearchSelect label="Zone" name="zone_id" placeholder="Choose a zone" options={[{id:1,label:'Maadi'},{id:2,label:'Zamalek'}]}/>);

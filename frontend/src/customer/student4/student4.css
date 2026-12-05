@@ -1,0 +1,32 @@
+/* Student 4 screens (customer account and browsing). Built on the Quick Bite tokens from brand.css. */
+.s4-muted{color:var(--muted)}.s4-gap{margin-top:20px}.s4-inset{padding:0 24px 22px}
+.s4-question{font-size:clamp(1.05rem,2vw,1.4rem);margin:0 0 18px;color:var(--ink)}
+.s4-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:0 24px 24px}
+.s4-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start;transition:box-shadow .15s,transform .15s}
+.s4-card.link:hover{box-shadow:0 8px 22px rgb(32 43 36/.12);transform:translateY(-2px)}
+.s4-card h3{margin:0;font-family:var(--display);font-size:1.15rem;padding-right:38px}
+.s4-card .s4-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.86rem}
+.s4-card.is-active{border-color:var(--forest);box-shadow:inset 4px 0 0 var(--lime)}
+.s4-card a.cover{position:absolute;inset:0;border-radius:12px}.s4-card .s4-heart,.s4-card button,.s4-card .s4-actions{position:relative;z-index:1}
+.s4-heart{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);z-index:2;cursor:pointer}
+.s4-heart:hover{color:#c2410c;border-color:#c2410c}.s4-heart.on{color:#c2410c;background:#fff0e9;border-color:#f3b79c}.s4-heart:disabled{opacity:.5}
+.s4-heart.inline{position:static}
+.s4-rating{display:inline-flex;align-items:center;gap:4px;color:#8a5a00}
+.s4-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.s4-search{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:0 24px 18px}.s4-search .field{flex:1 1 260px}.s4-search .button{min-height:48px}
+.s4-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 20px}
+.s4-chip{padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:#fff;font-weight:650;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.s4-chip:hover{background:#eef1e4}.s4-chip[aria-pressed=true]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.s4-warn{background:#fff7e0;border:1px solid #efd58b;color:#6c4b00;border-radius:8px;padding:10px 14px;font-size:.88rem}
+.s4-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;margin-bottom:18px;border-radius:12px;background:#fff7e0;border:1px solid #efd58b}
+.s4-banner p{margin:0}
+.s4-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:0 24px 24px}
+.s4-quick a{display:grid;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.s4-quick a:hover{background:#eef1e4}.s4-quick strong{display:flex;align-items:center;gap:8px;font-family:var(--display)}.s4-quick span{font-size:.86rem;color:var(--muted)}
+.s4-product{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--line)}
+.s4-product>div:first-child{flex:1 1 260px;display:grid;gap:3px}.s4-product small{color:var(--muted)}
+.s4-price{display:flex;align-items:center;gap:10px;font-weight:700}.s4-price s{color:var(--muted);font-weight:400;font-size:.85rem}
+.s4-cat{padding:12px 24px;background:#f3f4ef;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.s4-card-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.15rem;letter-spacing:.12em}
+.s4-form{padding:0 24px 24px}.s4-form .actions{margin-top:14px}
+.badge.open{background:#e3efdf;color:#315933}.badge.closed,.badge.expired{background:#fae5dc;color:#8b382b}

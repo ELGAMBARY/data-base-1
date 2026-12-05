@@ -6,6 +6,7 @@ import Workspace from './admin/Workspace';
 import RoleAccess from './RoleAccess';
 import PartnerWorkspace from './PartnerWorkspace';
 import RiderWorkspace from './RiderWorkspace';
+import CustomerWorkspace from './customer/CustomerWorkspace';
 
 export default function App(){
   return <BrowserRouter><AuthProvider><Routes>
@@ -15,6 +16,7 @@ export default function App(){
     <Route path="/admin/*" element={<ProtectedRoute role="Admin"><Workspace/></ProtectedRoute>}/>
     <Route path="/partner/*" element={<ProtectedRoute role="Partner"><PartnerWorkspace/></ProtectedRoute>}/>
     <Route path="/rider/*" element={<ProtectedRoute role="Rider"><RiderWorkspace/></ProtectedRoute>}/>
+    <Route path="/customer/*" element={<ProtectedRoute role="Customer"><CustomerWorkspace/></ProtectedRoute>}/>
     <Route path="*" element={<Navigate to="/" replace/>}/>
   </Routes></AuthProvider></BrowserRouter>;
 }
