@@ -4,6 +4,7 @@ import {Link,useParams} from 'react-router-dom';
 import {ArrowLeft,Clock,Globe,Phone,Truck} from 'lucide-react';
 import {ErrorState,Loading,StatusBadge,Toast} from '../../shared/ui';
 import {FavoriteButton,money,Stars,time,useData} from './common';
+import AddToCart from '../student5/AddToCart';
 
 export default function BusinessPage(){
   const {id}=useParams(),{data,error,loading,reload}=useData(`/customer/businesses/${id}`),[toast,setToast]=useState(''),[problem,setProblem]=useState('');
@@ -33,7 +34,7 @@ export default function BusinessPage(){
         <div className="s4-product"><div><strong>{p.product_name}</strong>{p.description&&<small>{p.description}</small>}</div>
           <div className="s4-price">{Number(p.discount_amount)>0&&<s>{money(p.price)}</s>}<span>{money(p.final_price)}</span>
             <FavoriteButton inline type="Product" id={p.product_id} active={p.is_favorite} name={p.product_name} onChange={onFavorite}/></div>
-          {/* Student 5: put the "Add to cart" control here (3.5d). */}
+          <AddToCart product={p} disabled={!b.has_address||!b.same_zone} onDone={(message,err)=>{setProblem(err||'');if(message)setToast(message);}}/>
         </div></Fragment>;})}
     </section><Toast message={toast} onClose={()=>setToast('')}/></div>;
 }

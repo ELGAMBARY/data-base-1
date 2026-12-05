@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import {Navigate,NavLink,Route,Routes} from 'react-router-dom';
-import {LayoutDashboard,Compass,Heart,MapPin,CreditCard,LogOut} from 'lucide-react';
+import {LayoutDashboard,Compass,Heart,MapPin,CreditCard,LogOut,ShoppingCart,Package,MessageSquare} from 'lucide-react';
 import {useAuth} from '../shared/auth';
 import {api} from '../shared/api';
 import {Button,ErrorState,Loading} from '../shared/ui';
@@ -12,9 +12,12 @@ import Cards from './student4/Cards';
 import Browse from './student4/Browse';
 import BusinessPage from './student4/BusinessPage';
 import Favorites from './student4/Favorites';
+import Cart from './student5/Cart';
+import Checkout from './student5/Checkout';
+import Orders from './student5/Orders';
+import Feedback from './student5/Feedback';
 
-// Student 5 adds its links here (cart, orders...) and its routes below.
-const nav=[{to:'/customer',label:'Home',icon:LayoutDashboard},{to:'/customer/browse',label:'Browse',icon:Compass},{to:'/customer/favorites',label:'Favorites',icon:Heart},{to:'/customer/addresses',label:'Addresses',icon:MapPin},{to:'/customer/cards',label:'Cards',icon:CreditCard}];
+const nav=[{to:'/customer',label:'Home',icon:LayoutDashboard},{to:'/customer/browse',label:'Browse',icon:Compass},{to:'/customer/cart',label:'My cart',icon:ShoppingCart},{to:'/customer/orders',label:'My orders',icon:Package},{to:'/customer/feedback',label:'Feedback',icon:MessageSquare},{to:'/customer/favorites',label:'Favorites',icon:Heart},{to:'/customer/addresses',label:'Addresses',icon:MapPin},{to:'/customer/cards',label:'Cards',icon:CreditCard}];
 
 function Shell({home,children}){
   const {logout}=useAuth(),[error,setError]=useState('');
@@ -33,5 +36,7 @@ export default function CustomerWorkspace(){
   return <CustomerContext.Provider value={value}><Shell home={home}><Routes>
     <Route index element={<Home/>}/><Route path="browse" element={<Browse/>}/><Route path="business/:id" element={<BusinessPage/>}/>
     <Route path="favorites" element={<Favorites/>}/><Route path="addresses" element={<Addresses/>}/><Route path="cards" element={<Cards/>}/>
+    <Route path="cart" element={<Cart/>}/><Route path="checkout" element={<Checkout/>}/>
+    <Route path="orders" element={<Orders/>}/><Route path="feedback" element={<Feedback/>}/>
     <Route path="*" element={<Navigate to="/customer" replace/>}/></Routes></Shell></CustomerContext.Provider>;
 }
