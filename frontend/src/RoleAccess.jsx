@@ -5,6 +5,7 @@ import {Brand} from './shared/Layout';
 import {Button,Input,Select} from './shared/ui';
 import {api} from './shared/api';
 import {useAuth} from './shared/auth';
+import './login.css';
 
 const configs={customer:{title:'Customer',icon:ShoppingBag,description:'Browse nearby businesses, save your favorites, and manage your addresses and cards.'},partner:{title:'Business partner',icon:Store,description:'Manage your business, products, promotions, and performance.'},rider:{title:'Delivery rider',icon:Bike,description:'Manage your availability, active deliveries, and earnings.'}};
 export default function RoleAccess(){

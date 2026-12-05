@@ -1,0 +1,53 @@
+/* Sign-in pages (admin Login in Public.jsx and RoleAccess.jsx): dark and orange, matching the landing page. */
+.login-page{
+  --night:#0b120d;--heat:var(--tangerine);--glass-line:rgb(255 255 255/.12);--fog:rgb(248 247 242/.66);
+  background:radial-gradient(60% 50% at 20% 100%,rgb(255 116 72/.16),transparent 70%),var(--night);color:var(--ivory);
+  background-image:radial-gradient(60% 50% at 20% 100%,rgb(255 116 72/.16),transparent 70%),linear-gradient(rgb(255 255 255/.025) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.025) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+}
+.login-page .brand{color:var(--ivory)}
+.login-page .login-main h1{color:var(--ivory)}
+.login-page .login-main h1 span{color:var(--heat)}
+.login-page .login-main p{color:var(--fog)}
+.login-page .eyebrow{color:var(--heat)}
+.login-page .text-link{color:var(--ivory)}
+.login-page .text-link:hover{color:var(--heat)}
+.login-page .field-note{color:var(--fog)}
+
+/* fields */
+.login-page .field span{color:rgb(248 247 242/.82)}
+.login-page .field input,.login-page .field select{background:rgb(255 255 255/.05);border:1px solid var(--glass-line);color:var(--ivory);border-radius:12px;transition:border-color .2s,background .2s,box-shadow .2s}
+.login-page .field input::placeholder{color:rgb(248 247 242/.4)}
+.login-page .field input:hover,.login-page .field select:hover{border-color:rgb(255 255 255/.25)}
+.login-page .field input:focus,.login-page .field select:focus{background:rgb(255 255 255/.08);border-color:var(--heat);box-shadow:0 0 0 4px rgb(255 116 72/.22);outline:none}
+.login-page .field select option{background:#152019;color:var(--ivory)}
+.login-page .field input[type=date]{color-scheme:dark}
+.login-page .visibility{color:var(--fog);background:none;border:0;cursor:pointer}
+.login-page .visibility:hover{color:var(--heat)}
+.login-page input:-webkit-autofill{-webkit-text-fill-color:var(--ivory);-webkit-box-shadow:0 0 0 40px #18211b inset;caret-color:var(--ivory)}
+
+/* sign in / register switch */
+.login-page .mode-switch{display:inline-flex;gap:4px;padding:5px;margin-top:22px;border-radius:99px;border:1px solid var(--glass-line);background:rgb(255 255 255/.04)}
+.login-page .mode-switch button{border:0;background:none;color:var(--fog);font:inherit;font-weight:650;padding:9px 20px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.login-page .mode-switch button:hover{color:var(--ivory)}
+.login-page .mode-switch button.selected{background:var(--heat);color:#fff;box-shadow:0 6px 18px rgb(255 116 72/.35)}
+
+/* main button */
+.login-page form .button.primary{background:var(--heat);color:#fff;border-radius:99px;min-height:52px;justify-content:space-between;padding-inline:24px;box-shadow:0 12px 30px rgb(255 116 72/.3);transition:transform .2s,box-shadow .2s,background .2s}
+.login-page form .button.primary:hover:not(:disabled){background:#ff8a63;transform:translateY(-2px);box-shadow:0 16px 36px rgb(255 116 72/.42)}
+.login-page form .button.primary:disabled{opacity:.6}
+
+/* messages */
+.login-page .error{background:rgb(255 116 72/.12);border:1px solid rgb(255 116 72/.45);color:#ffd2c2}
+.login-page .success-note{background:rgb(217 250 100/.1);border:1px solid rgb(217 250 100/.4);color:var(--lime);border-radius:8px;padding:14px}
+.login-page a:focus-visible,.login-page button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* photo side */
+.login-page .login-photo{border-left:0;position:relative;background:#000}
+.login-page .login-photo::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;z-index:2;background:linear-gradient(var(--heat),var(--lime));box-shadow:0 0 24px rgb(255 116 72/.6)}
+.login-page .login-photo img{filter:saturate(.9) brightness(.78)}
+.login-page .login-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 18 13/.1) 30%,rgb(11 18 13/.85)),radial-gradient(60% 40% at 30% 85%,rgb(255 116 72/.35),transparent)}
+.login-page .login-photo strong{z-index:1;color:var(--ivory)}
+.login-page .login-photo strong em{color:var(--heat)}
+.login-page .login-photo strong svg{color:var(--heat)}
+@media(max-width:840px){.login-page .login-photo::before{inset:auto 0 0 0;width:auto;height:4px}}

@@ -21,6 +21,17 @@ export const time=v=>{
   if(typeof v==='string'&&/^\d{2}:\d{2}/.test(v))return v.slice(0,5);
   const d=new Date(v);return isNaN(d)?String(v):d.toISOString().slice(11,16); // SQL TIME arrives as 1970-01-01Thh:mm in UTC
 };
+// Cover photo for a business, picked from its food category (or Pharmacy).
+// Photos live in public/images/businesses (public domain / CC0; sources in CREDITS.md there).
+const PHOTOS={Koshary:'koshary',Pizza:'pizza',Grill:'grill',Burgers:'burgers',Salads:'salads'};
+// Businesses with their own picture, by name (their logos, supplied by the team).
+const OWN_PHOTOS={'Seif Pharmacy':'seif-pharmacy','Pizza Roma':'pizza-roma','Koshary El Tahrir':'koshary'};
+export function businessPhoto(b){
+  if(OWN_PHOTOS[b.business_name])return `/images/businesses/${OWN_PHOTOS[b.business_name]}.jpg`;
+  const kind=b.photo_category||(b.business_type==='Pharmacy'?'Pharmacy':b.food_category);
+  if(kind==='Pharmacy')return `/images/businesses/pharmacy-${Number(b.business_id)%2?1:2}.jpg`;
+  return PHOTOS[kind]?`/images/businesses/${PHOTOS[kind]}.jpg`:'/images/hot-honey.webp';
+}
 export const monthYear=v=>{const d=new Date(v);return isNaN(d)?'—':String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();};
 
 export function Stars({value,count}){

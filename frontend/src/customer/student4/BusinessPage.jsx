@@ -3,7 +3,7 @@ import {Fragment,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
 import {ArrowLeft,Clock,Globe,Phone,Truck} from 'lucide-react';
 import {ErrorState,Loading,StatusBadge,Toast} from '../../shared/ui';
-import {FavoriteButton,money,Stars,time,useData} from './common';
+import {businessPhoto,FavoriteButton,money,Stars,time,useData} from './common';
 import AddToCart from '../student5/AddToCart';
 
 export default function BusinessPage(){
@@ -13,6 +13,7 @@ export default function BusinessPage(){
   if(error)return <div className="workspace"><Link className="text-link" to="/customer/browse"><ArrowLeft size={15}/> Back to browsing</Link><ErrorState message={error} retry={reload}/></div>;
   const {business:b,phones,products}=data;
   return <div className="workspace"><Link className="text-link" to="/customer/browse"><ArrowLeft size={15}/> Back to browsing</Link>
+    <div className="s4-hero" style={{'--photo':`url(${businessPhoto(b)})`}}><img className="s4-hero-photo" src={businessPhoto(b)} alt={b.business_name}/></div>
     <div className="page-heading"><div><p className="eyebrow">{b.business_type}{b.cuisine_type?` · ${b.cuisine_type}`:''}{b.pharmacy_type?` · ${b.pharmacy_type}`:''}</p><h1>{b.business_name}</h1></div>
       <FavoriteButton inline type="Business" id={b.business_id} active={b.is_favorite} name={b.business_name} onChange={onFavorite}/></div>
     <div className="identity"><StatusBadge value={b.is_open?'Open':'Closed'}/><Stars value={b.avg_rating} count={b.ratings_count}/><span>{b.zone_name}</span></div>

@@ -5,6 +5,7 @@ import {ArrowRight,Eye,EyeOff} from 'lucide-react';
 import {Brand} from './shared/Layout';
 import {Button,Input} from './shared/ui';
 import {useAuth} from './shared/auth';
+import './login.css';
 
 export function Start(){const {actor}=useAuth();return actor?.role==='Admin'?<Navigate to='/admin' replace/>:<Landing/>;}
 export function Login(){

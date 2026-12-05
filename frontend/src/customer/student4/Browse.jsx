@@ -3,16 +3,17 @@ import {useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {Clock,Search,Truck} from 'lucide-react';
 import {Button,EmptyState,ErrorState,Input,Loading,StatusBadge,Toast} from '../../shared/ui';
-import {FavoriteButton,money,Stars,useData} from './common';
+import {businessPhoto,FavoriteButton,money,Stars,useData} from './common';
 
 export function BusinessCard({b,onFavorite}){
   return <article className="s4-card link"><FavoriteButton type="Business" id={b.business_id} active={b.is_favorite} name={b.business_name} onChange={onFavorite}/>
+    <img className="s4-card-photo" src={businessPhoto(b)} alt="" loading="lazy"/>
     <h3>{b.business_name}</h3>
     {b.description&&<p className="s4-muted" style={{margin:0,fontSize:'.88rem'}}>{b.description}</p>}
     <div className="s4-row"><StatusBadge value={b.is_open?'Open':'Closed'}/><Stars value={b.avg_rating} count={b.ratings_count}/></div>
     <div className="s4-row s4-muted"><span><Clock size={14}/> ~{b.expected_delivery_time} min</span><span><Truck size={14}/> {money(b.delivery_fee)}</span><span>{b.zone_name}</span></div>
     {b.same_zone===false&&<p className="s4-warn" style={{margin:0}}>Does not deliver to your active address.</p>}
-    <Link className="cover" to={`/customer/business/${b.business_id}`} aria-label={`Open ${b.business_name}`}/></article>;
+    <Link className="s4-card-link" to={`/customer/business/${b.business_id}`} aria-label={`Open ${b.business_name}`}/></article>;
 }
 export default function Browse(){
   const [params,setParams]=useSearchParams(),q=params.get('q')||'',category=params.get('category')||'';

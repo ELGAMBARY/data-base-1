@@ -110,7 +110,9 @@ const BUSINESS_COLS=`b.business_id,b.name AS business_name,b.description,b.statu
   b.expected_delivery_time,b.opening_hour,b.closing_hour,${OPEN_NOW} AS is_open,
   r.avg_rating,ISNULL(r.ratings_count,0) AS ratings_count,
   CAST(CASE WHEN fb.business_id IS NULL THEN 0 ELSE 1 END AS bit) AS is_favorite,
-  CAST(CASE WHEN b.zone_id=@zone THEN 1 ELSE 0 END AS bit) AS same_zone`;
+  CAST(CASE WHEN b.zone_id=@zone THEN 1 ELSE 0 END AS bit) AS same_zone,
+  CASE WHEN EXISTS(SELECT 1 FROM dbo.Pharmacy ph_c WHERE ph_c.business_id=b.business_id) THEN 'Pharmacy'
+    ELSE (SELECT rs_c.food_category FROM dbo.Restaurant rs_c WHERE rs_c.business_id=b.business_id) END AS photo_category`;
 const BUSINESS_JOINS=`JOIN dbo.Zone z ON z.zone_id=b.zone_id
   LEFT JOIN dbo.BusinessRatingsSummary r ON r.business_id=b.business_id
   LEFT JOIN dbo.Favorite_Business fb ON fb.business_id=b.business_id AND fb.customer_id=@me`;
